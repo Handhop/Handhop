@@ -1,0 +1,121 @@
+{
+  "planning": [
+    { "name": "Business brief", "file": "BRIEF.md" },
+    { "name": "Project rules (constitution)", "file": ".specify/memory/constitution.md" },
+    { "name": "Spec (what to build)", "file": "specs/001-handhop-mvp/spec.md" },
+    { "name": "Plan (how to build)", "file": "specs/001-handhop-mvp/plan.md" },
+    { "name": "Research (decisions)", "file": "specs/001-handhop-mvp/research.md" },
+    { "name": "Data model", "file": "specs/001-handhop-mvp/data-model.md" },
+    { "name": "Contract: database functions", "file": "specs/001-handhop-mvp/contracts/database-functions.md" },
+    { "name": "Contract: server functions", "file": "specs/001-handhop-mvp/contracts/edge-functions.md" },
+    { "name": "Quickstart (run and check)", "file": "specs/001-handhop-mvp/quickstart.md" },
+    { "name": "Tasks (build steps)", "file": "specs/001-handhop-mvp/tasks.md" },
+    { "name": "Diagrams", "file": "specs/001-handhop-mvp/diagrams.md" }
+  ],
+  "modules": [
+    {
+      "id": "01", "slug": "auth-and-backend", "name": "Backend setup and login",
+      "summary": "Folders, tools, database tables, security rules, settings, phone login, shared screens, deploy pipeline.",
+      "youCan": "Run the app, sign in with a phone code as a Client or a Specialist, and see an empty home screen for each role.",
+      "needs": "Nothing. This is the first module.",
+      "story": "All", "frs": "FR-005, FR-035, FR-037",
+      "tasks": [[1, 25], [141, 144]]
+    },
+    {
+      "id": "02", "slug": "specialist", "name": "Specialist (service provider) joins",
+      "summary": "Sign up with ID and selfie, waiting for approval, profile, status.",
+      "youCan": "Sign up as a Specialist, send ID and selfie, and see \"Waiting for approval\".",
+      "needs": "Module 01.",
+      "story": "US2", "frs": "FR-002, FR-003, FR-039, FR-041",
+      "tasks": [[26, 34], [138, 138]]
+    },
+    {
+      "id": "03", "slug": "admin-dashboard", "name": "Admin dashboard (website)",
+      "summary": "Founders approve Specialists, change settings, manage categories and areas, see bookings.",
+      "youCan": "Sign in to the website at /admin, approve a Specialist, and change the flat fee.",
+      "needs": "Modules 01 and 02.",
+      "story": "US10", "frs": "FR-004, FR-027, FR-034, FR-034a",
+      "tasks": [[35, 43], [152, 152]]
+    },
+    {
+      "id": "04", "slug": "wallet", "name": "Wallet and top-ups",
+      "summary": "Fee-only wallet history, PayMongo top-ups, no negative balance, Admin fixes.",
+      "youCan": "A Specialist tops up with GCash, sees the balance, and an Admin can fix a mistake.",
+      "needs": "Modules 01 to 03.",
+      "story": "US7", "frs": "FR-022 to FR-026",
+      "tasks": [[44, 53], [137, 137]]
+    },
+    {
+      "id": "05", "slug": "client-search", "name": "Client finds a Specialist nearby",
+      "summary": "Distance search, categories, price, rating, status, saved addresses, map pin.",
+      "youCan": "Sign in as a Client, pick a category, and see approved Specialists nearby on a list and map.",
+      "needs": "Modules 01 to 03.",
+      "story": "US3", "frs": "FR-001, FR-006, FR-007, FR-008, FR-040",
+      "tasks": [[54, 63]]
+    },
+    {
+      "id": "06", "slug": "booking", "name": "Booking",
+      "summary": "Request, accept (fee taken), on the way, completed, alerts by push and SMS.",
+      "youCan": "A Client sends a request, a Specialist accepts it, and the job goes through to Completed.",
+      "needs": "Modules 04 and 05.",
+      "story": "US1", "frs": "FR-009 to FR-013, FR-019, FR-046",
+      "tasks": [[64, 80], [135, 136], [139, 140]]
+    },
+    {
+      "id": "07", "slug": "quote", "name": "Quote and price check",
+      "summary": "Specialist quote, Client approval, amount-paid question, auto-complete, day rates.",
+      "youCan": "A Specialist sends a quote, the Client approves it, and both confirm the amount paid.",
+      "needs": "Module 06.",
+      "story": "US4", "frs": "FR-014 to FR-018, FR-042",
+      "tasks": [[81, 92]]
+    },
+    {
+      "id": "08", "slug": "cancel-strikes", "name": "Cancelling, strikes and blocks",
+      "summary": "Cancel rules, no-shows, Client and Specialist blocks, bans.",
+      "youCan": "Cancel a booking, report a no-show, and see strikes, blocks and bans work.",
+      "needs": "Module 06.",
+      "story": "US5", "frs": "FR-020, FR-021, FR-043, FR-043a, FR-044, FR-047",
+      "tasks": [[93, 104]]
+    },
+    {
+      "id": "09", "slug": "chat", "name": "Chat",
+      "summary": "Text chat after accept, phone numbers blocked, report a message.",
+      "youCan": "Client and Specialist chat after accept, and phone numbers are blocked.",
+      "needs": "Module 06.",
+      "story": "US6", "frs": "FR-028",
+      "tasks": [[105, 109]]
+    },
+    {
+      "id": "10", "slug": "problems", "name": "Problems after the job",
+      "summary": "Reports with photos, Specialist reply, free fix, Admin review page.",
+      "youCan": "A Client reports a problem with photos, the Specialist replies, and an Admin decides.",
+      "needs": "Modules 03 and 06.",
+      "story": "US8", "frs": "FR-029 to FR-031, FR-033",
+      "tasks": [[110, 118], [133, 133]]
+    },
+    {
+      "id": "11", "slug": "reviews", "name": "Reviews",
+      "summary": "Rate completed jobs, Specialist reply, Admin removal.",
+      "youCan": "A Client rates a finished job, the Specialist replies, and an Admin can remove an unfair review.",
+      "needs": "Module 06.",
+      "story": "US9", "frs": "FR-032",
+      "tasks": [[119, 124], [134, 134]]
+    },
+    {
+      "id": "12", "slug": "landing-page", "name": "Landing page (website)",
+      "summary": "Public page for Clients and Specialists, terms and privacy, deploy to handhop.app.",
+      "youCan": "Open the public website, read why to join, and tap through to the app stores.",
+      "needs": "Module 01 (the website folder).",
+      "story": "LP", "frs": "FR-048",
+      "tasks": [[145, 151]]
+    },
+    {
+      "id": "13", "slug": "launch-readiness", "name": "Polish and launch readiness",
+      "summary": "Tap count, weak signal, security pass, plain words pass, real theme, store builds, legal gates.",
+      "youCan": "Pass every launch check and send the app to the stores.",
+      "needs": "All modules above.",
+      "story": "All", "frs": "FR-035 to FR-037, SC-001, SC-009",
+      "tasks": [[125, 132]]
+    }
+  ]
+}

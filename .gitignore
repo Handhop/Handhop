@@ -31,6 +31,9 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
+.env.*
+!.env.example
 .env*.local
 
 # typescript
@@ -38,6 +41,16 @@ yarn-error.*
 
 example
 
-# generated native folders
-/ios
-/android
+# generated native folders (phone app)
+/apps/mobile/ios
+/apps/mobile/android
+
+# website (Next.js)
+.next/
+out/
+.vercel
+next-env.d.ts
+
+# Supabase local files
+supabase/.branches
+supabase/.temp
