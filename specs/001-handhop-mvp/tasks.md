@@ -27,20 +27,20 @@ Setup, Foundation, then **US2** (Specialist joins), **US10** (Admin), **US7** (W
 
 **Purpose**: Project tools and folders.
 
-- [ ] T001 Clear the Expo starter screens and keep the route skeleton: remove demo content in `apps/mobile/src/app/index.tsx`, `apps/mobile/src/app/explore.tsx`, `apps/mobile/src/components/` (run `npm run reset-project` only after checking what it deletes)
-- [ ] T002 Create folders from the plan: `apps/mobile/src/features/`, `apps/mobile/src/lib/`, `apps/mobile/tests/`, `supabase/migrations/`, `supabase/functions/`, `supabase/tests/`
-- [ ] T003 [P] Install the Supabase client and local storage cache in the app with `npx @expo/agent-cli install @supabase/supabase-js` and the matching storage package (run inside `apps/mobile/`); record versions
-- [ ] T004 [P] Set up Jest with `jest-expo` and add `npm test` in `apps/mobile/package.json`
-- [ ] T005 [P] Run `npx supabase init` and `npx supabase start`; commit `supabase/config.toml` (no secrets)
-- [ ] T006 [P] Create `apps/mobile/.env.example` and `apps/web/.env.example` listing every key name with empty values (public keys in the first, server keys in the second); confirm `.gitignore` ignores `.env` and `.env.*` except the example
-- [ ] T007 [P] Create `apps/mobile/src/lib/supabase.ts` (one client using public keys only)
-- [ ] T008 [P] Create `apps/mobile/src/lib/copy.ts` with the plain-English words and button names from the constitution, and `apps/mobile/src/lib/money.ts` (centavos to pesos text) with tests in `apps/mobile/tests/money.test.ts`
-- [ ] T009 [P] Create `apps/mobile/src/lib/theme.ts` with placeholder colour, type and spacing tokens (neutral, to be replaced after the name check)
-- [ ] T010 Scaffold `apps/web/` with Next.js (own `package.json`, own install, no shared workspace), Vitest, and a sign-in page shell under `/admin`
+- [x] T001 Clear the Expo starter screens and keep the route skeleton: remove demo content in `apps/mobile/src/app/index.tsx`, `apps/mobile/src/app/explore.tsx`, `apps/mobile/src/components/` (run `npm run reset-project` only after checking what it deletes)
+- [x] T002 Create folders from the plan: `apps/mobile/src/features/`, `apps/mobile/src/lib/`, `apps/mobile/tests/`, `supabase/migrations/`, `supabase/functions/`, `supabase/tests/`
+- [x] T003 [P] Install the Supabase client and local storage cache in the app with `npx @expo/agent-cli install @supabase/supabase-js` and the matching storage package (run inside `apps/mobile/`); record versions
+- [x] T004 [P] Set up Jest with `jest-expo` and add `npm test` in `apps/mobile/package.json`
+- [x] T005 [P] Run `npx supabase init` and `npx supabase start`; commit `supabase/config.toml` (no secrets)
+- [x] T006 [P] Create `apps/mobile/.env.example` and `apps/web/.env.example` listing every key name with empty values (public keys in the first, server keys in the second); confirm `.gitignore` ignores `.env` and `.env.*` except the example
+- [x] T007 [P] Create `apps/mobile/src/lib/supabase.ts` (one client using public keys only)
+- [x] T008 [P] Create `apps/mobile/src/lib/copy.ts` with the plain-English words and button names from the constitution, and `apps/mobile/src/lib/money.ts` (centavos to pesos text) with tests in `apps/mobile/tests/money.test.ts`
+- [x] T009 [P] Create `apps/mobile/src/lib/theme.ts` with placeholder colour, type and spacing tokens (neutral, to be replaced after the name check)
+- [x] T010 Scaffold `apps/web/` with Next.js (own `package.json`, own install, no shared workspace), Vitest, and a sign-in page shell under `/admin`
 
-- [ ] T141 [P] Create `docs/manual-test.md`: the Stage 1 sheet columns (date, service, price, booked again, fee paid) and the rule that a job counts only when the Specialist posts "done" and the Client replies "confirmed" with the amount paid (FR-045)
+- [x] T141 [P] Create `docs/manual-test.md`: the Stage 1 sheet columns (date, service, price, booked again, fee paid) and the rule that a job counts only when the Specialist posts "done" and the Client replies "confirmed" with the amount paid (FR-045)
 
-- [ ] T142 Create a second Supabase project for staging (free tier) and write down its name in `docs/environments.md` (no keys in the file)
+- [x] T142 Create a second Supabase project for staging (free tier) and write down its name in `docs/environments.md` (no keys in the file)
 - [ ] T143 GitHub Action `.github/workflows/db-deploy.yml`: on merge to `main`, run `supabase db push` on staging, then on the live project. Uses GitHub Actions secrets for the Supabase access token and database password (constitution III)
 - [ ] T144 [P] GitHub Action `.github/workflows/test.yml`: on every pull request run `supabase test db`, the app tests and the Admin tests, so a bad migration never reaches `main`
 
@@ -53,23 +53,23 @@ Setup, Foundation, then **US2** (Specialist joins), **US10** (Admin), **US7** (W
 **Purpose**: Database, security, settings and login that every story needs.
 
 ### Tests first
-- [ ] T011 [P] pgTAP test: row-level security is ON for every table and a Client cannot read another Client's rows, in `supabase/tests/001_rls_basics.test.sql`
-- [ ] T012 [P] pgTAP test: settings are readable (safe subset) by anyone signed in and writable only by Admins, in `supabase/tests/002_settings.test.sql`
+- [x] T011 [P] pgTAP test: row-level security is ON for every table and a Client cannot read another Client's rows, in `supabase/tests/001_rls_basics.test.sql`
+- [x] T012 [P] pgTAP test: settings are readable (safe subset) by anyone signed in and writable only by Admins, in `supabase/tests/002_settings.test.sql`
 
 ### Implementation
-- [ ] T013 Migration: extensions (PostGIS, pg_cron), enums, and `profiles`, `launch_areas`, `categories`, `settings` in `supabase/migrations/0001_core.sql`. Fields per data-model.md: `profiles.role`, `profiles.phone` (unique, E.164), `profiles.account_state`, `categories.pricing_style`, `launch_areas.boundary`, and every `settings.key` seed (`settings.flat_fee_centavos`, `settings.auto_complete_hours`, `settings.late_grace_minutes`, `settings.specialist_no_show_wait_minutes` and the rest)
-- [ ] T014 Migration: `specialists`, `specialist_categories`, `client_addresses` with the GiST index on location in `supabase/migrations/0002_people.sql`. Fields per data-model.md: `specialists.id_number_hash` (keyed hash, unique), `specialists.approval_state`, `specialists.availability`, `specialists.location`, `specialist_categories.starts_at_centavos`, `client_addresses.location`
-- [ ] T015 Migration: `bookings`, `booking_addresses`, `quotes`, `booking_photos` with the indexes from data-model.md in `supabase/migrations/0003_bookings.sql`. Fields per data-model.md: `bookings.status`, `bookings.wait_minutes` (5, 10 or 60), `bookings.cancel_kind`, `bookings.fee_centavos`, `bookings.approx_location`, a unique partial index on `bookings.client_id` while `bookings.status` is pending, `booking_addresses.line_text`, `quotes.total_centavos` (generated), `quotes.state`, `quotes.parts_bought_by`, `booking_photos.kind`
-- [ ] T016 Migration: `wallet_entries` (append only trigger, no-negative check, unique fee and refund per booking), `wallet_balances` view, `topup_attempts` in `supabase/migrations/0004_wallet.sql`. Fields per data-model.md: `wallet_entries.amount_centavos`, `wallet_entries.kind`, `wallet_entries.payment_ref` (unique), `wallet_entries.note` (required for fix), `topup_attempts.state`
-- [ ] T017 Migration: `chat_messages`, `reports`, `report_photos`, `reviews`, `strikes`, `blocks`, `bans`, `push_tokens`, `audit_log` in `supabase/migrations/0005_trust.sql`. Fields per data-model.md: `chat_messages.body` (phone number check), `reports.kind`, `reports.reply_due_at`, `report_photos.side` (max 3 per side), `reviews.rating` (1 to 5), `strikes.kind`, `blocks.sequence_no`, `bans.phone_hash`, `bans.email_hash`, `bans.id_hash` (all keyed hashes)
-- [ ] T018 Migration: row-level security policies for every table per the access table in data-model.md, in `supabase/migrations/0006_rls.sql`
-- [ ] T019 Migration: private storage buckets `ids`, `booking-photos`, `report-photos` and their policies in `supabase/migrations/0007_storage.sql`
-- [ ] T020 Seed: launch areas, categories (4 quote categories, 3 day-rate petty jobs), default settings (placeholder flat fee), and local test accounts in `supabase/seed.sql`
-- [ ] T021 Phone login: sign-in and code screens in `apps/mobile/src/app/(auth)/sign-in.tsx` and `apps/mobile/src/app/(auth)/verify.tsx`, role chosen at sign-up, session kept in `apps/mobile/src/lib/session.ts`
+- [x] T013 Migration: extensions (PostGIS, pg_cron), enums, and `profiles`, `launch_areas`, `categories`, `settings` in `supabase/migrations/0001_core.sql`. Fields per data-model.md: `profiles.role`, `profiles.phone` (unique, E.164), `profiles.account_state`, `categories.pricing_style`, `launch_areas.boundary`, and every `settings.key` seed (`settings.flat_fee_centavos`, `settings.auto_complete_hours`, `settings.late_grace_minutes`, `settings.specialist_no_show_wait_minutes` and the rest)
+- [x] T014 Migration: `specialists`, `specialist_categories`, `client_addresses` with the GiST index on location in `supabase/migrations/0002_people.sql`. Fields per data-model.md: `specialists.id_number_hash` (keyed hash, unique), `specialists.approval_state`, `specialists.availability`, `specialists.location`, `specialist_categories.starts_at_centavos`, `client_addresses.location`
+- [x] T015 Migration: `bookings`, `booking_addresses`, `quotes`, `booking_photos` with the indexes from data-model.md in `supabase/migrations/0003_bookings.sql`. Fields per data-model.md: `bookings.status`, `bookings.wait_minutes` (5, 10 or 60), `bookings.cancel_kind`, `bookings.fee_centavos`, `bookings.approx_location`, a unique partial index on `bookings.client_id` while `bookings.status` is pending, `booking_addresses.line_text`, `quotes.total_centavos` (generated), `quotes.state`, `quotes.parts_bought_by`, `booking_photos.kind`
+- [x] T016 Migration: `wallet_entries` (append only trigger, no-negative check, unique fee and refund per booking), `wallet_balances` view, `topup_attempts` in `supabase/migrations/0004_wallet.sql`. Fields per data-model.md: `wallet_entries.amount_centavos`, `wallet_entries.kind`, `wallet_entries.payment_ref` (unique), `wallet_entries.note` (required for fix), `topup_attempts.state`
+- [x] T017 Migration: `chat_messages`, `reports`, `report_photos`, `reviews`, `strikes`, `blocks`, `bans`, `push_tokens`, `audit_log` in `supabase/migrations/0005_trust.sql`. Fields per data-model.md: `chat_messages.body` (phone number check), `reports.kind`, `reports.reply_due_at`, `report_photos.side` (max 3 per side), `reviews.rating` (1 to 5), `strikes.kind`, `blocks.sequence_no`, `bans.phone_hash`, `bans.email_hash`, `bans.id_hash` (all keyed hashes)
+- [x] T018 Migration: row-level security policies for every table per the access table in data-model.md, in `supabase/migrations/0006_rls.sql`
+- [x] T019 Migration: private storage buckets `ids`, `booking-photos`, `report-photos` and their policies in `supabase/migrations/0007_storage.sql`
+- [x] T020 Seed: launch areas, categories (4 quote categories, 3 day-rate petty jobs), default settings (placeholder flat fee), and local test accounts in `supabase/seed.sql`
+- [x] T021 Phone login: sign-in and code screens in `apps/mobile/src/app/(auth)/sign-in.tsx` and `apps/mobile/src/app/(auth)/verify.tsx`, role chosen at sign-up, session kept in `apps/mobile/src/lib/session.ts`
 - [ ] T022 [P] Limit SMS codes to 3 per phone per hour (Supabase Auth rate limit setting) and document it in `supabase/config.toml` (FR-005)
-- [ ] T023 [P] Shared components: `apps/mobile/src/components/Button.tsx`, `StatusPill.tsx`, `NextStepLine.tsx`, `EmptyState.tsx`, `ErrorMessage.tsx` with tests in `apps/mobile/tests/components.test.tsx`
-- [ ] T024 [P] `apps/mobile/src/lib/status.ts`: status names and the "what the Client sees, what the Specialist sees" lines from the spec, with tests in `apps/mobile/tests/status.test.ts`
-- [ ] T025 Role-based route groups and redirect in `apps/mobile/src/app/_layout.tsx` (auth, client, specialist)
+- [x] T023 [P] Shared components: `apps/mobile/src/components/Button.tsx`, `StatusPill.tsx`, `NextStepLine.tsx`, `EmptyState.tsx`, `ErrorMessage.tsx` with tests in `apps/mobile/tests/components.test.tsx`
+- [x] T024 [P] `apps/mobile/src/lib/status.ts`: status names and the "what the Client sees, what the Specialist sees" lines from the spec, with tests in `apps/mobile/tests/status.test.ts`
+- [x] T025 Role-based route groups and redirect in `apps/mobile/src/app/_layout.tsx` (auth, client, specialist)
 
 **Checkpoint**: Tests T011 and T012 pass. A Client and a Specialist can sign in locally and land on their own empty tab screens.
 

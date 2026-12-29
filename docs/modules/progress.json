@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "totals": {
     "planningDone": 11,
     "planningTotal": 11,
-    "builtDone": 0,
+    "builtDone": 24,
     "builtTotal": 105,
-    "testedDone": 0,
+    "testedDone": 2,
     "testedTotal": 47,
     "modulesVerified": 0,
     "modulesTotal": 13,
-    "tasksDone": 0,
+    "tasksDone": 26,
     "tasksTotal": 152
   },
   "planning": [
@@ -116,18 +116,18 @@
         "web": true
       },
       "built": {
-        "done": 0,
+        "done": 24,
         "total": 27,
-        "pct": 0
+        "pct": 89
       },
       "tested": {
-        "done": 0,
+        "done": 2,
         "total": 2,
-        "pct": 0
+        "pct": 100
       },
       "verified": false,
       "verificationFile": "01-auth-and-backend-verification.md",
-      "status": "Not started"
+      "status": "In progress"
     },
     {
       "id": "02",
