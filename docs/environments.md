@@ -62,3 +62,15 @@ Migrations carry no secrets, so these two things are done by hand in staging and
    Keep a copy in your password manager. If it is lost, repeat-ID checks cannot match old sign-ups. Do not change it later.
 
 2. **The photo upload function.** Deploy `signed-upload` to each project: `npx supabase functions deploy signed-upload --project-ref <ref>`. The database workflow does not do this yet. Adding it to the workflow is still to do.
+
+## Admin website setup (do once per environment)
+
+1. **Turn on the code app (TOTP).** Local is on in `supabase/config.jsonc`. In staging and production: Supabase dashboard, Authentication, Sign In / Providers, Multi-Factor, switch on "Authenticator app (TOTP)" for enroll and verify.
+2. **Make an Admin.** Dashboard, Authentication, Users, "Add user", email and a strong password, tick "Auto confirm". Then in the SQL editor:
+
+   ```sql
+   update public.profiles set role = 'admin' where email = 'THE-ADMIN-EMAIL';
+   ```
+
+3. **First sign-in.** Open `/admin`, sign in, and the site walks you through the code app. Only the person who owns the phone should do this step.
+4. **Website settings.** The website needs only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. **Never add the service key.**

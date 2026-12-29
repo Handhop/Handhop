@@ -106,18 +106,18 @@ Setup, Foundation, then **US2** (Specialist joins), **US10** (Admin), **US7** (W
 **Independent test**: Quickstart rows 2 and 15.
 
 ### Tests first
-- [ ] T035 [P] [US10] pgTAP: `admin_set_setting` validates ranges, refuses non-Admins, and logs the change, in `supabase/tests/020_admin_settings.test.sql`
-- [ ] T036 [P] [US10] pgTAP: a ban stores `bans.phone_hash`, `bans.email_hash` and `bans.id_hash` as keyed hashes, and sign-up with any one of them is refused, in `supabase/tests/021_bans.test.sql`
-- [ ] T037 [P] [US10] Vitest: Admin pages refuse a signed-in non-Admin, in `apps/web/tests/access.test.ts`
+- [x] T035 [P] [US10] pgTAP: `admin_set_setting` validates ranges, refuses non-Admins, and logs the change, in `supabase/tests/020_admin_settings.test.sql`
+- [x] T036 [P] [US10] pgTAP: a ban stores `bans.phone_hash`, `bans.email_hash` and `bans.id_hash` as keyed hashes, and sign-up with any one of them is refused, in `supabase/tests/021_bans.test.sql`
+- [x] T037 [P] [US10] Vitest: Admin pages refuse a signed-in non-Admin, in `apps/web/tests/access.test.ts`
 
 ### Implementation
-- [ ] T038 [US10] Functions `admin_list_pending_specialists`, `admin_set_setting`, `admin_upsert_category`, `admin_set_area_open`, in `supabase/migrations/0009_admin_functions.sql`
-- [ ] T039 [US10] Admin sign-in with email, password and a code, and an Admin-only layout in `apps/web/src/app/admin/layout.tsx` and `apps/web/src/lib/auth.ts`
-- [ ] T040 [P] [US10] Approvals page (ID and selfie by short-lived signed link, Approve and Reject with reason) in `apps/web/src/app/admin/approvals/page.tsx`
-- [ ] T041 [P] [US10] Settings page (flat fee, timers, block numbers) in `apps/web/src/app/admin/settings/page.tsx`
-- [ ] T042 [P] [US10] Categories and launch areas page in `apps/web/src/app/admin/categories/page.tsx`
-- [ ] T043 [P] [US10] Bookings list page (read only, filter by status) in `apps/web/src/app/admin/bookings/page.tsx`
-- [ ] T152 [P] [US10] Build progress page for the founders in `apps/web/src/app/admin/progress/page.tsx`: reads `docs/modules/progress.json` when the site is built and shows the same bars (built, tested, verified) as `docs/modules/progress.html`. Run `node scripts/progress.mjs` before each deploy so the numbers are fresh (on Vercel, turn on "Include files outside the root directory")
+- [x] T038 [US10] Functions `admin_list_pending_specialists`, `admin_set_setting`, `admin_upsert_category`, `admin_set_area_open`, in `supabase/migrations/0009_admin_functions.sql`
+- [x] T039 [US10] Admin sign-in with email, password and a code, and an Admin-only layout in `apps/web/src/app/admin/layout.tsx` and `apps/web/src/lib/auth.ts`
+- [x] T040 [P] [US10] Approvals page (ID and selfie by short-lived signed link, Approve and Reject with reason) in `apps/web/src/app/admin/approvals/page.tsx`
+- [x] T041 [P] [US10] Settings page (flat fee, timers, block numbers) in `apps/web/src/app/admin/settings/page.tsx`
+- [x] T042 [P] [US10] Categories and launch areas page in `apps/web/src/app/admin/categories/page.tsx`
+- [x] T043 [P] [US10] Bookings list page (read only, filter by status) in `apps/web/src/app/admin/bookings/page.tsx`
+- [x] T152 [P] [US10] Build progress page for the founders in `apps/web/src/app/admin/progress/page.tsx`: reads `docs/modules/progress.json` when the site is built and shows the same bars (built, tested, verified) as `docs/modules/progress.html`. Run `node scripts/progress.mjs` before each deploy so the numbers are fresh (on Vercel, turn on "Include files outside the root directory")
 
 **Checkpoint**: An Admin approves a waiting Specialist and changes the flat fee on the website.
 

@@ -43,8 +43,17 @@ values
 on conflict (id) do nothing;
 
 -- The only way to be an Admin is to be promoted here or by another Admin.
-update public.profiles set role = 'admin', email = 'admin@example.test'
+update public.profiles set role = 'admin', email = 'admin@handhop.test'
 where id = 'b0000000-0000-4000-8000-000000000003';
+
+-- The website signs Admins in with email and password. This is the same fake Admin, for this laptop only.
+-- Local login: admin@handhop.test / LocalAdmin#2026 (then the 6-digit code from your authenticator app).
+update auth.users
+   set email = 'admin@handhop.test',
+       email_confirmed_at = now(),
+       encrypted_password = extensions.crypt('LocalAdmin#2026', extensions.gen_salt('bf')),
+       raw_app_meta_data = '{"provider":"email","providers":["email","phone"]}'
+ where id = 'b0000000-0000-4000-8000-000000000003';
 
 -- Local ID-scrambling secret. Fake and for this laptop only. Staging and production each get their own random one.
 select vault.create_secret('local-dev-secret-not-real', 'id_hash_key')

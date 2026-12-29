@@ -3,13 +3,13 @@
   "totals": {
     "planningDone": 11,
     "planningTotal": 11,
-    "builtDone": 32,
+    "builtDone": 39,
     "builtTotal": 105,
-    "testedDone": 6,
+    "testedDone": 9,
     "testedTotal": 47,
-    "modulesVerified": 1,
+    "modulesVerified": 2,
     "modulesTotal": 13,
-    "tasksDone": 38,
+    "tasksDone": 48,
     "tasksTotal": 152
   },
   "planning": [
@@ -196,18 +196,18 @@
         "web": true
       },
       "built": {
-        "done": 0,
+        "done": 7,
         "total": 7,
-        "pct": 0
+        "pct": 100
       },
       "tested": {
-        "done": 0,
+        "done": 3,
         "total": 3,
-        "pct": 0
+        "pct": 100
       },
-      "verified": false,
+      "verified": true,
       "verificationFile": "03-admin-dashboard-verification.md",
-      "status": "Not started"
+      "status": "Verified"
     },
     {
       "id": "04",

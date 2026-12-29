@@ -195,6 +195,11 @@ Tap count, weak-signal test, security pass, plain-words pass, real theme, store 
 | `supabase db push` hits your laptop, not the cloud | This CLI version defaults to local. Add `--remote`, and preview first with `--dry-run` |
 | Need the database password but must not paste it in chat | Put `SUPABASE_DB_PASSWORD=...` in `supabase/.env.staging` (git ignores `.env.*`). Load it into the terminal, never print it |
 | A script emptied `tasks.md` | `git checkout -- specs/001-handhop-mvp/tasks.md`, then re-tick. Always check the folder you run from |
+| Next.js 16 build says reading the session needs Suspense | With `cacheComponents`, anything that reads cookies must sit inside `<Suspense>`. Put the Admin check in a small component under a `<Suspense>` in the layout |
+| Admin pages use `proxy.ts`, not `middleware.ts` | Next 16 renamed it. It only refreshes the sign-in; every page and action still checks the Admin itself |
+| Code-app (TOTP) setup says "could not start" | TOTP is off. Turn it on in `supabase/config.jsonc` (local, then stop and start the stack) or in the dashboard (cloud) |
+| "Saved." message vanished after saving | The form was re-created because its key included the saved value. Key forms by id only |
+| Browser test needs a 6-digit code | Compute it from the setup key with a small script (HMAC-SHA1, 30-second steps) |
 | Supabase cannot cap SMS codes per phone | Use the 60-second wait now, add a Send SMS hook before launch |
 
 ## Where things live
