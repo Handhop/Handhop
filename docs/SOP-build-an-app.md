@@ -200,6 +200,11 @@ Tap count, weak-signal test, security pass, plain-words pass, real theme, store 
 | Code-app (TOTP) setup says "could not start" | TOTP is off. Turn it on in `supabase/config.jsonc` (local, then stop and start the stack) or in the dashboard (cloud) |
 | "Saved." message vanished after saving | The form was re-created because its key included the saved value. Key forms by id only |
 | Browser test needs a 6-digit code | Compute it from the setup key with a small script (HMAC-SHA1, 30-second steps) |
+| Local database reset removes the Admin's code app | `supabase db reset` wipes it. Sign in again and set up a new one, then save the new setup key |
+| Hand-testing breaks a database test | Tests must use their own unique names, emails and phone numbers, and never a number you also use by hand (local fake numbers: 0001 to 0004) |
+| A new fake phone number on the local stack never gets a code | Add it to `test_otp` in `supabase/config.jsonc`, then stop and start the stack |
+| Typing into the emulator lands in the wrong box | The keyboard moves the screen. Look at a screenshot before each tap, and use the Back key only when the keyboard is open |
+| Sign-up details seemed "lost" after a search-and-replace in a test | Re-read the file after bulk replaces, especially upper-case text |
 | Supabase cannot cap SMS codes per phone | Use the 60-second wait now, add a Send SMS hook before launch |
 
 ## Where things live

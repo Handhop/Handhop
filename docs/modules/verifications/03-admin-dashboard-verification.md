@@ -84,5 +84,27 @@ Not tried: Reject with a reason in the browser (the database function is tested)
 - No ban screen yet; `admin_ban_user` can be called but nothing in the website calls it.
 - Progress page reads `docs/modules/progress.json`; on Vercel this needs "Include files outside the root directory".
 
+## 8. Added the same day: sign-up details, edit with cooldown, People page
+
+Barth asked for a sign-up like Upwork's, and for the Admin side to follow.
+
+| What | Where | Test |
+|---|---|---|
+| Sign-up collects first name, last name and email as well as phone. Log in is a separate phone-only screen | `apps/mobile/src/app/(auth)/sign-up.tsx`, `sign-in.tsx`, `src/lib/signup.ts` | `tests/signup.test.ts`, seen on the emulator |
+| Database saves the name and email, refuses a bad or banned email | `0010_signup_details.sql` (`handle_new_user`) | `022_signup_details` |
+| A person edits their own name and email, once every 30 days (an Admin setting) | `update_my_profile` in 0010, Account screen | `022_signup_details`, seen on the emulator ("You can change your details again on Jan 29, 2027.") |
+| Name and email can no longer be changed directly, only through that function | `protect_profile_columns` in 0010 | `022_signup_details` |
+| Admin: email on the Approvals cards, a People page with search and Ban, the cooldown on Settings | `apps/web/src/app/admin/(protected)/people/page.tsx`, `BanForm.tsx` | Seen in the browser: search "maria", Ban, database shows `banned` and 64-character codes |
+
+Results: database 90 passed, phone app 38 passed, website 14 passed, lint and types clean.
+
+Decisions:
+- **No password and no Google or Apple sign-in for now.** The phone code is the login. Apple requires "Sign in with Apple" once Google is offered, and that needs a paid Apple account.
+- **No "I agree to the Terms" tick yet.** There is no Terms page to link to. It comes with module 12 (landing page).
+- Email is saved but **not verified** yet.
+- Log in now refuses a number with no account ("Sign up first"), instead of quietly making an empty one.
+
+Not tried: the Specialist path through the new sign-up on the emulator, a real iPhone, a slow connection, and unbanning (there is no unban yet).
+
 ---
 *Back to [Modules](../README.md)*

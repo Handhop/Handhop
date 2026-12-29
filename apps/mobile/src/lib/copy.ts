@@ -5,19 +5,41 @@
 
 export const copy = {
   appName: 'Handhop',
+  tagline: 'Trusted help, near you.',
 
   signIn: {
-    title: 'Welcome to Handhop',
+    title: 'Log in',
     subtitle: 'Enter your mobile number. We will text you a code.',
-    roleLabel: 'I want to',
-    roleClient: 'Book a Specialist',
-    roleSpecialist: 'Work as a Specialist',
     phoneLabel: 'Mobile number',
     phoneHint: 'Example: 0917 123 4567',
     sendCode: 'Send code',
     sending: 'Sending code',
     badPhone: 'Enter a Philippine mobile number, like 0917 123 4567.',
     sendFailed: 'We could not send the code. Check your connection and try again.',
+    noAccount: 'We cannot find an account with this number. Sign up first.',
+    newHere: 'New to Handhop? Sign up',
+  },
+
+  signUp: {
+    title: 'Create your account',
+    subtitle: 'Tell us who you are. We will text a code to your phone to check it is you.',
+    roleLabel: 'I want to',
+    roleClient: 'Book a Specialist',
+    roleSpecialist: 'Work as a Specialist',
+    firstName: 'First name',
+    lastName: 'Last name',
+    email: 'Email',
+    emailHint: 'For receipts and help. We never share it.',
+    phoneLabel: 'Mobile number',
+    phoneHint: 'Example: 0917 123 4567',
+    sendCode: 'Send code',
+    sending: 'Sending code',
+    haveAccount: 'I already have an account',
+    badFirst: 'Enter your first name.',
+    badLast: 'Enter your last name.',
+    badEmail: 'Enter a valid email, like name@example.com.',
+    badPhone: 'Enter a Philippine mobile number, like 0917 123 4567.',
+    refused: 'We cannot sign you up with these details.',
   },
 
   verify: {
@@ -105,6 +127,16 @@ export const copy = {
   },
 
   account: {
+    editDetails: 'Edit details',
+    fullName: 'Full name',
+    email: 'Email',
+    emailHint: 'You can change your name and email once in a while, not every day.',
+    save: 'Save',
+    saving: 'Saving',
+    saved: 'Saved.',
+    cancel: 'Cancel',
+    badName: 'Enter your full name.',
+    badEmail: 'Enter a valid email, like name@example.com.',
     title: 'Account',
     signOut: 'Sign out',
     signedInAs: 'Signed in as',

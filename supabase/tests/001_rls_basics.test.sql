@@ -24,7 +24,7 @@ select is(
 insert into auth.users (id, instance_id, aud, role, phone, phone_confirmed_at,
                         raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
 values ('b0000000-0000-4000-8000-000000000004', '00000000-0000-0000-0000-000000000000',
-        'authenticated', 'authenticated', '639170000004', now(),
+        'authenticated', 'authenticated', '639170000040', now(),
         '{"provider":"phone"}', '{"role":"client","full_name":"Other Client"}', now(), now());
 
 -- 2. The sign-up trigger made profiles with the chosen role.

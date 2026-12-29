@@ -8,7 +8,8 @@ import { loadSpecialist, NO_SPECIALIST, type SpecialistState } from '@/lib/speci
 import { supabase } from '@/lib/supabase';
 
 export type Role = 'client' | 'specialist' | 'admin';
-export type Profile = { id: string; role: Role; fullName: string; phone: string | null };
+export type Profile = { id: string; role: Role; fullName: string; phone: string | null; email: string | null };
+export type NewAccount = { firstName: string; lastName: string; email: string };
 
 type SessionValue = {
   session: Session | null;
@@ -19,7 +20,9 @@ type SessionValue = {
   refreshSpecialist: () => Promise<void>;
   /** True while we still do not know if someone is signed in. */
   loading: boolean;
-  sendCode: (phoneE164: string, role: 'client' | 'specialist') => Promise<string | null>;
+  /** With `account` it makes a new account. Without it, it only logs in someone who already has one. */
+  sendCode: (phoneE164: string, role: 'client' | 'specialist', account?: NewAccount) => Promise<string | null>;
+  refreshProfile: () => Promise<void>;
   verifyCode: (phoneE164: string, code: string) => Promise<string | null>;
   signOut: () => Promise<void>;
 };
@@ -29,11 +32,11 @@ const SessionContext = createContext<SessionValue | null>(null);
 async function loadProfile(userId: string): Promise<Profile | null> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('id, role, full_name, phone')
+    .select('id, role, full_name, phone, email')
     .eq('id', userId)
     .maybeSingle();
   if (error || !data) return null;
-  return { id: data.id, role: data.role as Role, fullName: data.full_name, phone: data.phone };
+  return { id: data.id, role: data.role as Role, fullName: data.full_name, phone: data.phone, email: data.email };
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -68,14 +71,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const sendCode = useCallback(async (phoneE164: string, role: 'client' | 'specialist') => {
-    // The role is only used the first time this number signs up.
+  const sendCode = useCallback(async (phoneE164: string, role: 'client' | 'specialist', account?: NewAccount) => {
+    // Details are only used the first time this number signs up. Log in never makes a new account.
     const { error } = await supabase.auth.signInWithOtp({
       phone: phoneE164,
-      options: { data: { role } },
+      options: account
+        ? {
+            shouldCreateUser: true,
+            data: { role, first_name: account.firstName, last_name: account.lastName, contact_email: account.email },
+          }
+        : { shouldCreateUser: false },
     });
     return error ? error.message : null;
   }, []);
+
+  const refreshProfile = useCallback(async () => {
+    if (!session) return;
+    setProfile(await loadProfile(session.user.id));
+  }, [session]);
 
   const verifyCode = useCallback(async (phoneE164: string, code: string) => {
     const { error } = await supabase.auth.verifyOtp({ phone: phoneE164, token: code, type: 'sms' });
@@ -92,8 +105,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ session, profile, specialist, refreshSpecialist, loading, sendCode, verifyCode, signOut }),
-    [session, profile, specialist, refreshSpecialist, loading, sendCode, verifyCode, signOut],
+    () => ({ session, profile, specialist, refreshSpecialist, refreshProfile, loading, sendCode, verifyCode, signOut }),
+    [session, profile, specialist, refreshSpecialist, refreshProfile, loading, sendCode, verifyCode, signOut],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

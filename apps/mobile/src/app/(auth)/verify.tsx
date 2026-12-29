@@ -11,7 +11,7 @@ import { useSession } from '@/lib/session';
 import { colors, minTap, radius, spacing, type } from '@/lib/theme';
 
 export default function Verify() {
-  const { phone = '', role = 'client' } = useLocalSearchParams<{ phone: string; role: string }>();
+  const { phone = '' } = useLocalSearchParams<{ phone: string }>();
   const { verifyCode, sendCode } = useSession();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +31,8 @@ export default function Verify() {
 
   async function onResend() {
     setError(null);
-    const failed = await sendCode(phone, role === 'specialist' ? 'specialist' : 'client');
+    // The account already exists by now, so a new code needs no details.
+    const failed = await sendCode(phone, 'client');
     if (failed) setError(copy.signIn.sendFailed);
   }
 

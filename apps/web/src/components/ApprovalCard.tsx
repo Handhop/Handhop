@@ -8,6 +8,7 @@ export type Pending = {
   profile_id: string;
   full_name: string;
   phone: string | null;
+  email: string | null;
   area: string | null;
   signed_up_at: string;
   idUrl: string | null;
@@ -25,7 +26,7 @@ export function ApprovalCard({ item }: { item: Pending }) {
       <div>
         <strong>{item.full_name || "No name given"}</strong>
         <p>
-          {item.phone ?? "No phone"} · {item.area ?? "No area"} · signed up{" "}
+          {item.email ?? "No email"} · {item.phone ?? "No phone"} · {item.area ?? "No area"} · signed up{" "}
           {new Date(item.signed_up_at).toLocaleDateString("en-PH", { dateStyle: "medium" })}
         </p>
       </div>

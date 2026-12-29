@@ -85,3 +85,15 @@ export async function saveArea(_prev: ActionResult, form: FormData): Promise<Act
   revalidatePath("/admin/categories");
   return { ok: "Saved." };
 }
+
+export async function banPerson(_prev: ActionResult, form: FormData): Promise<ActionResult> {
+  const { supabase } = await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  const reason = String(form.get("reason") ?? "").trim();
+  if (!UUID.test(id)) return { error: "That person was not found." };
+  if (reason.length < 3) return { error: "Write a short reason for the ban." };
+  const { error } = await supabase.rpc("admin_ban_user", { p_profile_id: id, p_reason: reason });
+  if (error) return { error: plainError(error.message) };
+  revalidatePath("/admin/people");
+  return { ok: "Banned." };
+}

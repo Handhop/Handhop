@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 export const metadata: Metadata = { title: "Approvals | Handhop Admin" };
 
 type Row = {
-  profile_id: string; full_name: string; phone: string | null; area: string | null;
+  profile_id: string; full_name: string; phone: string | null; email: string | null; area: string | null;
   id_photo_path: string | null; selfie_path: string | null; signed_up_at: string; total: number;
 };
 
@@ -26,7 +26,7 @@ export default async function Approvals({ searchParams }: PageProps<"/admin/appr
   const urlFor = (p: string | null) => signed?.data?.find((s) => s.path === p)?.signedUrl ?? null;
 
   const items: Pending[] = rows.map((r) => ({
-    profile_id: r.profile_id, full_name: r.full_name, phone: r.phone, area: r.area,
+    profile_id: r.profile_id, full_name: r.full_name, phone: r.phone, email: r.email, area: r.area,
     signed_up_at: r.signed_up_at, idUrl: urlFor(r.id_photo_path), selfieUrl: urlFor(r.selfie_path),
   }));
 

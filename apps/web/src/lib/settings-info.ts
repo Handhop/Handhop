@@ -40,6 +40,12 @@ export const SETTING_GROUPS: { title: string; items: SettingInfo[] }[] = [
     ],
   },
   {
+    title: "Accounts",
+    items: [
+      { key: "profile_edit_cooldown_days", label: "Wait before changing name or email again", hint: "People can edit their details in the app, then must wait this long.", unit: "days", kind: "number" },
+    ],
+  },
+  {
     title: "Alerts",
     items: [{ key: "sms_alerts_on", label: "Text message alerts", hint: "Send a text as well as a phone alert.", kind: "on_off" }],
   },
