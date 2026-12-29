@@ -3,13 +3,13 @@
   "totals": {
     "planningDone": 11,
     "planningTotal": 11,
-    "builtDone": 26,
+    "builtDone": 32,
     "builtTotal": 105,
-    "testedDone": 2,
+    "testedDone": 6,
     "testedTotal": 47,
-    "modulesVerified": 0,
+    "modulesVerified": 1,
     "modulesTotal": 13,
-    "tasksDone": 28,
+    "tasksDone": 38,
     "tasksTotal": 152
   },
   "planning": [
@@ -156,18 +156,18 @@
         "web": false
       },
       "built": {
-        "done": 0,
+        "done": 6,
         "total": 6,
-        "pct": 0
+        "pct": 100
       },
       "tested": {
-        "done": 0,
+        "done": 4,
         "total": 4,
-        "pct": 0
+        "pct": 100
       },
-      "verified": false,
+      "verified": true,
       "verificationFile": "02-specialist-verification.md",
-      "status": "Not started"
+      "status": "Verified"
     },
     {
       "id": "03",

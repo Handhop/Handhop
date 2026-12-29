@@ -181,10 +181,15 @@ Tap count, weak-signal test, security pass, plain-words pass, real theme, store 
 | Emulator out of space | Create a second emulator. Do not wipe one that has other apps |
 | Test users cannot sign in ("Database error finding user") | In `seed.sql`, set the token columns to empty text `''`, not null |
 | Phone login says "Unsupported phone provider" locally | Turn on the fake Twilio block in `supabase/config.jsonc` |
-| App opened the code screen first | Pin `initialRouteName: 'sign-in'` in the auth layout |
+| App opened the wrong screen first | Pin `unstable_settings = { anchor: 'sign-in' }` in that group's layout (`initialRouteName` is deprecated) |
 | `npm install` fights over versions | Use `npx @expo/agent-cli install <package>`. For test tools match the React version |
 | TypeScript 6 cannot see Jest words | Add `"types": ["jest"]` to `tsconfig.json` |
 | Typing into the emulator drops letters | Type one character at a time, and turn off stylus handwriting |
+| Photo upload from the phone saved a 14-byte file | `fetch(photo address).arrayBuffer()` does not return the real bytes on a phone. Read the file with `new File(uri).arrayBuffer()` from `expo-file-system`. **Always check the size of the stored file**, not just "it worked" |
+| Changed the app but the emulator still shows the old behaviour | Live reload can miss. Force-stop Expo Go and open the app again before judging a fix |
+| Database tests failed after I tried the app by hand | Hand testing leaves rows behind. Each test starts by clearing its own tables, and counts only rows made inside the test |
+| Edge functions do not run on the slim local stack | Start them with `npx supabase functions serve`. Stop that container afterwards |
+| ID-scrambling secret missing in staging or production | `register_specialist` says "Sign-up is not ready yet" until a secret named `id_hash_key` exists in Vault (see `docs/environments.md`) |
 | Supabase "Auto" region picked Europe or Sydney | Choose the region by hand: Southeast Asia (Singapore). A region cannot be changed later |
 | `supabase login` from Claude says it cannot log in | Run `npx supabase login` yourself in PowerShell. The `!` shortcut only works in the Claude Code terminal, not here |
 | `supabase db push` hits your laptop, not the cloud | This CLI version defaults to local. Add `--remote`, and preview first with `--dry-run` |

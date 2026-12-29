@@ -5,16 +5,16 @@ Updated 2026-12-29. This file is made by `node scripts/progress.mjs` from the ch
 | | Done | Total | |
 |---|---:|---:|---|
 | Planning documents | 11 | 11 | `[##########] 100%` |
-| Built (build tasks) | 26 | 105 | `[###.......]  25%` |
-| Tested (test tasks) | 2 | 47 | `[..........]   4%` |
-| Modules verified | 0 | 13 | `[..........]   0%` |
+| Built (build tasks) | 32 | 105 | `[###.......]  30%` |
+| Tested (test tasks) | 6 | 47 | `[#.........]  13%` |
+| Modules verified | 1 | 13 | `[#.........]   8%` |
 
 ## Modules
 
 | ID | Module | Story | Where | Built | Tested | Status | Verification |
 |:---:|---|:---:|---|---|---|---|---|
 | **01** | Backend setup and login | All | Database, Phone app, Website | `[##########]  96%` 26/27 | `[##########] 100%` 2/2 | In progress | not written |
-| **02** | Specialist (service provider) joins | US2 | Database, Phone app | `[..........]   0%` 0/6 | `[..........]   0%` 0/4 | Not started | not written |
+| **02** | Specialist (service provider) joins | US2 | Database, Phone app | `[##########] 100%` 6/6 | `[##########] 100%` 4/4 | Verified | [report](./verifications/02-specialist-verification.md) |
 | **03** | Admin dashboard (website) | US10 | Database, Website | `[..........]   0%` 0/7 | `[..........]   0%` 0/3 | Not started | not written |
 | **04** | Wallet and top-ups | US7 | Database, Phone app, Website | `[..........]   0%` 0/5 | `[..........]   0%` 0/6 | Not started | not written |
 | **05** | Client finds a Specialist nearby | US3 | Database, Phone app | `[..........]   0%` 0/8 | `[..........]   0%` 0/2 | Not started | not written |

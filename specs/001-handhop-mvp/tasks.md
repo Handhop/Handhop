@@ -82,18 +82,18 @@ Setup, Foundation, then **US2** (Specialist joins), **US10** (Admin), **US7** (W
 **Independent test**: Quickstart rows 1 and 2.
 
 ### Tests first
-- [ ] T026 [P] [US2] pgTAP: `register_specialist` creates `waiting`, stores `specialists.id_number_hash` as a keyed hash (not a plain hash), refuses a repeated ID and a banned ID, in `supabase/tests/010_register_specialist.test.sql`
-- [ ] T027 [P] [US2] pgTAP: a waiting Specialist is not in search and cannot accept, in `supabase/tests/011_unapproved_hidden.test.sql`
-- [ ] T028 [P] [US2] pgTAP: `approve_specialist` and `reject_specialist` only work for Admins and are written to `audit_log`, in `supabase/tests/012_approval.test.sql`
+- [x] T026 [P] [US2] pgTAP: `register_specialist` creates `waiting`, stores `specialists.id_number_hash` as a keyed hash (not a plain hash), refuses a repeated ID and a banned ID, in `supabase/tests/010_register_specialist.test.sql`
+- [x] T027 [P] [US2] pgTAP: a waiting Specialist is not in search and cannot accept, in `supabase/tests/011_unapproved_hidden.test.sql`
+- [x] T028 [P] [US2] pgTAP: `approve_specialist` and `reject_specialist` only work for Admins and are written to `audit_log`, in `supabase/tests/012_approval.test.sql`
 
 ### Implementation
-- [ ] T029 [US2] Functions `register_specialist`, `approve_specialist`, `reject_specialist`, `set_availability` in `supabase/migrations/0008_specialist_functions.sql` (the keyed-hash secret is read from Supabase Vault, never written in the file)
-- [ ] T138 [P] [US2] Deno test: `signed-upload` lets only the right person upload to each bucket (own ID folder, the booking's Specialist for job photos, up to 3 report photos per side), in `supabase/functions/signed-upload/index.test.ts`
-- [ ] T030 [P] [US2] Edge Function `signed-upload` for all three buckets (`ids`, `booking-photos`, `report-photos`) in `supabase/functions/signed-upload/index.ts`
-- [ ] T031 [P] [US2] Photo shrinking helper in `apps/mobile/src/lib/image.ts` with tests in `apps/mobile/tests/image.test.ts`
-- [ ] T032 [US2] Specialist sign-up screens (ID, selfie, area) in `apps/mobile/src/app/(specialist)/join.tsx` and a "Waiting for approval" screen in `apps/mobile/src/app/(specialist)/waiting.tsx`
-- [ ] T033 [US2] Specialist profile screen (area, "starts at" prices, status Available, Busy, Offline) in `apps/mobile/src/app/(specialist)/profile.tsx`
-- [ ] T034 [US2] Specialist onboarding screens with the benefits copy (FR-039) in `apps/mobile/src/app/(specialist)/welcome.tsx`
+- [x] T029 [US2] Functions `register_specialist`, `approve_specialist`, `reject_specialist`, `set_availability` in `supabase/migrations/0008_specialist_functions.sql` (the keyed-hash secret is read from Supabase Vault, never written in the file)
+- [x] T138 [P] [US2] Deno test: `signed-upload` lets only the right person upload to each bucket (own ID folder, the booking's Specialist for job photos, up to 3 report photos per side), in `supabase/functions/signed-upload/index.test.ts`
+- [x] T030 [P] [US2] Edge Function `signed-upload` for all three buckets (`ids`, `booking-photos`, `report-photos`) in `supabase/functions/signed-upload/index.ts`
+- [x] T031 [P] [US2] Photo shrinking helper in `apps/mobile/src/lib/image.ts` with tests in `apps/mobile/tests/image.test.ts`
+- [x] T032 [US2] Specialist sign-up screens (ID, selfie, area) in `apps/mobile/src/app/(specialist)/join.tsx` and a "Waiting for approval" screen in `apps/mobile/src/app/(specialist)/waiting.tsx`
+- [x] T033 [US2] Specialist profile screen (area, "starts at" prices, status Available, Busy, Offline) in `apps/mobile/src/app/(specialist)/profile.tsx`
+- [x] T034 [US2] Specialist onboarding screens with the benefits copy (FR-039) in `apps/mobile/src/app/(specialist)/welcome.tsx`
 
 **Checkpoint**: Quickstart rows 1 and 2 work (approval screens come in Phase 4).
 

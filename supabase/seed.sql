@@ -45,3 +45,7 @@ on conflict (id) do nothing;
 -- The only way to be an Admin is to be promoted here or by another Admin.
 update public.profiles set role = 'admin', email = 'admin@example.test'
 where id = 'b0000000-0000-4000-8000-000000000003';
+
+-- Local ID-scrambling secret. Fake and for this laptop only. Staging and production each get their own random one.
+select vault.create_secret('local-dev-secret-not-real', 'id_hash_key')
+where not exists (select 1 from vault.secrets where name = 'id_hash_key');

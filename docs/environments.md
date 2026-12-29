@@ -48,3 +48,17 @@ If a deploy ever says "permission denied", add the one row it names (Read only),
 | Texts (SMS login) | Fake numbers, code `123456` | A real SMS provider and the per-phone limit (T022) |
 
 Backup if PayMongo is not live yet: Specialists send GCash or bank money to us, and an Admin adds it to their wallet by hand. Slower, but fine for a small first group.
+
+## Setup that is not in a migration (do once per environment)
+
+Migrations carry no secrets, so these two things are done by hand in staging and in production:
+
+1. **The ID-scrambling secret.** Specialist sign-up scrambles ID numbers with a secret named `id_hash_key`. Without it, sign-up says "Sign-up is not ready yet". Make it in the Supabase SQL editor, using a **different long random value** for staging and for production (never reuse the local one, never put it in git):
+
+   ```sql
+   select vault.create_secret('PASTE-A-LONG-RANDOM-VALUE-HERE', 'id_hash_key');
+   ```
+
+   Keep a copy in your password manager. If it is lost, repeat-ID checks cannot match old sign-ups. Do not change it later.
+
+2. **The photo upload function.** Deploy `signed-upload` to each project: `npx supabase functions deploy signed-upload --project-ref <ref>`. The database workflow does not do this yet. Adding it to the workflow is still to do.

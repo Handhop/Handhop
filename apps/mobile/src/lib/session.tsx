@@ -4,6 +4,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
+import { loadSpecialist, NO_SPECIALIST, type SpecialistState } from '@/lib/specialist';
 import { supabase } from '@/lib/supabase';
 
 export type Role = 'client' | 'specialist' | 'admin';
@@ -12,6 +13,10 @@ export type Profile = { id: string; role: Role; fullName: string; phone: string 
 type SessionValue = {
   session: Session | null;
   profile: Profile | null;
+  /** For Specialists: have they signed up, and did an Admin say yes? Null for everyone else. */
+  specialist: SpecialistState | null;
+  /** Ask the server again (for example from the "Check again" button). */
+  refreshSpecialist: () => Promise<void>;
   /** True while we still do not know if someone is signed in. */
   loading: boolean;
   sendCode: (phoneE164: string, role: 'client' | 'specialist') => Promise<string | null>;
@@ -34,6 +39,7 @@ async function loadProfile(userId: string): Promise<Profile | null> {
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [specialist, setSpecialist] = useState<SpecialistState | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -42,8 +48,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     async function apply(next: Session | null) {
       if (!active) return;
       setSession(next);
-      setProfile(next ? await loadProfile(next.user.id) : null);
-      if (active) setLoading(false);
+      const nextProfile = next ? await loadProfile(next.user.id) : null;
+      const nextSpecialist =
+        next && nextProfile?.role === 'specialist' ? await loadSpecialist(next.user.id) : null;
+      if (!active) return;
+      setProfile(nextProfile);
+      setSpecialist(nextSpecialist);
+      setLoading(false);
     }
 
     supabase.auth.getSession().then(({ data }) => apply(data.session));
@@ -71,13 +82,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return error ? error.message : null;
   }, []);
 
+  const refreshSpecialist = useCallback(async () => {
+    if (!session) return;
+    setSpecialist(await loadSpecialist(session.user.id).catch(() => NO_SPECIALIST));
+  }, [session]);
+
   const signOut = useCallback(async () => {
     await supabase.auth.signOut();
   }, []);
 
   const value = useMemo(
-    () => ({ session, profile, loading, sendCode, verifyCode, signOut }),
-    [session, profile, loading, sendCode, verifyCode, signOut],
+    () => ({ session, profile, specialist, refreshSpecialist, loading, sendCode, verifyCode, signOut }),
+    [session, profile, specialist, refreshSpecialist, loading, sendCode, verifyCode, signOut],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
