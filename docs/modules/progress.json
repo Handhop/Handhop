@@ -3,13 +3,13 @@
   "totals": {
     "planningDone": 11,
     "planningTotal": 11,
-    "builtDone": 24,
+    "builtDone": 26,
     "builtTotal": 105,
     "testedDone": 2,
     "testedTotal": 47,
     "modulesVerified": 0,
     "modulesTotal": 13,
-    "tasksDone": 26,
+    "tasksDone": 28,
     "tasksTotal": 152
   },
   "planning": [
@@ -116,9 +116,9 @@
         "web": true
       },
       "built": {
-        "done": 24,
+        "done": 26,
         "total": 27,
-        "pct": 89
+        "pct": 96
       },
       "tested": {
         "done": 2,

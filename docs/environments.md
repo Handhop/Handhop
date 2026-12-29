@@ -39,3 +39,12 @@ Made at supabase.com, Account, Access Tokens, Generate new token. Name `github-a
 If a deploy ever says "permission denied", add the one row it names (Read only), make a new token, and replace the `SUPABASE_ACCESS_TOKEN` secret. The token is set to never expire, so revoke it in Supabase if it ever leaks.
 
 `supabase db push` needs `--remote` in the workflow, or it aims at a local database and fails.
+
+## Before launch: things that wait on the business permit
+
+| Thing | Build now with | Needs before real users |
+|---|---|---|
+| Money (PayMongo, module 04) | Test keys (no permit needed) | Business verification, then live keys. Usually DTI registration and a Mayor's permit first. |
+| Texts (SMS login) | Fake numbers, code `123456` | A real SMS provider and the per-phone limit (T022) |
+
+Backup if PayMongo is not live yet: Specialists send GCash or bank money to us, and an Admin adds it to their wallet by hand. Slower, but fine for a small first group.

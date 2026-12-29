@@ -2,7 +2,7 @@
 
 *Made by `node scripts/progress.mjs`. Do not edit by hand. Words come from `modules.json` and the task lines from `tasks.md`.*
 
-**Status:** In progress | **Built:** 24/27 | **Tested:** 2/2 | **Where:** Database, Phone app, Website
+**Status:** In progress | **Built:** 26/27 | **Tested:** 2/2 | **Where:** Database, Phone app, Website
 
 ## What this module is
 
@@ -19,7 +19,7 @@ Folders, tools, database tables, security rules, settings, phone login, shared s
 - Functions: [contracts/](../../specs/001-handhop-mvp/contracts/)
 - How to check by hand: [quickstart.md](../../specs/001-handhop-mvp/quickstart.md)
 
-## Build tasks (24/27)
+## Build tasks (26/27)
 
 **Database**
 
@@ -57,8 +57,8 @@ Folders, tools, database tables, security rules, settings, phone login, shared s
 
 - [x] T141 Create `docs/manual-test.md`: the Stage 1 sheet columns (date, service, price, booked again, fee paid) and the rule that a job counts only when the Specialist posts "done" and the Client replies "confirmed" with the a...
 - [x] T142 Create a second Supabase project for staging (free tier) and write down its name in `docs/environments.md` (no keys in the file)
-- [ ] T143 GitHub Action `.github/workflows/db-deploy.yml`: on merge to `main`, run `supabase db push` on staging, then on the live project. Uses GitHub Actions secrets for the Supabase access token and database password (consti...
-- [ ] T144 GitHub Action `.github/workflows/test.yml`: on every pull request run `supabase test db`, the app tests and the Admin tests, so a bad migration never reaches `main`
+- [x] T143 GitHub Action `.github/workflows/db-deploy.yml`: on merge to `main`, run `supabase db push` on staging, then on the live project. Uses GitHub Actions secrets for the Supabase access token and database password (consti...
+- [x] T144 GitHub Action `.github/workflows/test.yml`: on every pull request run `supabase test db`, the app tests and the Admin tests, so a bad migration never reaches `main`
 
 ## Test tasks (2/2)
 

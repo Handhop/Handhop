@@ -4,13 +4,13 @@ This folder tracks what is **built**, what is **tested**, and what is **not done
 
 **This file and everything marked "made by the script" is rebuilt by `node scripts/progress.mjs`. Do not edit those by hand.**
 
-Updated 2026-12-29: **24/105** built, **2/47** tested, **0/13** modules verified. Full table with bars: [PROGRESS.md](./PROGRESS.md).
+Updated 2026-12-29: **26/105** built, **2/47** tested, **0/13** modules verified. Full table with bars: [PROGRESS.md](./PROGRESS.md).
 
 ## Module matrix
 
 | Module | Domain | Where | Specification | Built | Tested | Status | Verification |
 |:---:|---|---|---|---|---|---|---|
-| **01** | Backend setup and login | Database, Phone app, Website | [01-auth-and-backend.md](./specs/01-auth-and-backend.md) | 24/27 | 2/2 | In progress | Not written yet |
+| **01** | Backend setup and login | Database, Phone app, Website | [01-auth-and-backend.md](./specs/01-auth-and-backend.md) | 26/27 | 2/2 | In progress | Not written yet |
 | **02** | Specialist (service provider) joins | Database, Phone app | [02-specialist.md](./specs/02-specialist.md) | 0/6 | 0/4 | Not started | Not written yet |
 | **03** | Admin dashboard (website) | Database, Website | [03-admin-dashboard.md](./specs/03-admin-dashboard.md) | 0/7 | 0/3 | Not started | Not written yet |
 | **04** | Wallet and top-ups | Database, Phone app, Website | [04-wallet.md](./specs/04-wallet.md) | 0/5 | 0/6 | Not started | Not written yet |

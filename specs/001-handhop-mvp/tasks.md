@@ -41,8 +41,8 @@ Setup, Foundation, then **US2** (Specialist joins), **US10** (Admin), **US7** (W
 - [x] T141 [P] Create `docs/manual-test.md`: the Stage 1 sheet columns (date, service, price, booked again, fee paid) and the rule that a job counts only when the Specialist posts "done" and the Client replies "confirmed" with the amount paid (FR-045)
 
 - [x] T142 Create a second Supabase project for staging (free tier) and write down its name in `docs/environments.md` (no keys in the file)
-- [ ] T143 GitHub Action `.github/workflows/db-deploy.yml`: on merge to `main`, run `supabase db push` on staging, then on the live project. Uses GitHub Actions secrets for the Supabase access token and database password (constitution III)
-- [ ] T144 [P] GitHub Action `.github/workflows/test.yml`: on every pull request run `supabase test db`, the app tests and the Admin tests, so a bad migration never reaches `main`
+- [x] T143 GitHub Action `.github/workflows/db-deploy.yml`: on merge to `main`, run `supabase db push` on staging, then on the live project. Uses GitHub Actions secrets for the Supabase access token and database password (constitution III)
+- [x] T144 [P] GitHub Action `.github/workflows/test.yml`: on every pull request run `supabase test db`, the app tests and the Admin tests, so a bad migration never reaches `main`
 
 **Checkpoint**: `npx supabase start` runs, `npm test` runs, the app opens on a device, `apps/web/` starts.
 
