@@ -25,3 +25,17 @@ In GitHub, open the repo, then Settings, then Secrets and variables, then Action
 Also create a GitHub **Environment** named `production` (Settings, Environments) and turn on "Required reviewers" with yourself. Then nothing reaches production until you approve it.
 
 Then every merge to `main` pushes database changes to staging first, and to production after you approve.
+
+## The Supabase access token (what worked)
+
+Made at supabase.com, Account, Access Tokens, Generate new token. Name `github-action`. Resource access: **Project**, with Handhop's Staging and Handhop's Production. Permissions, everything else left on "No access":
+
+| Section | Row | Level |
+|---|---|---|
+| Project | Project settings | Read only |
+| Database | Migrations | Read and write |
+| Database | Connection pooling | Read only |
+
+If a deploy ever says "permission denied", add the one row it names (Read only), make a new token, and replace the `SUPABASE_ACCESS_TOKEN` secret. The token is set to never expire, so revoke it in Supabase if it ever leaks.
+
+`supabase db push` needs `--remote` in the workflow, or it aims at a local database and fails.
