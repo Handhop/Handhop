@@ -5,6 +5,7 @@ name: Deploy database
 # Secrets come from GitHub (Settings > Secrets and variables > Actions). See docs/environments.md.
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
