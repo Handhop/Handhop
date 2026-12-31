@@ -149,7 +149,7 @@ export function WalletScreen() {
           <View style={styles.card}>
             <Text style={styles.heading}>{w.online}</Text>
             <Text style={styles.body}>{w.onlineHow}</Text>
-            <Field label={w.amount} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" maxLength={9} />
+            <Field label={w.onlineAmount} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" maxLength={9} />
             {error ? <ErrorMessage message={error} /> : null}
             <Button label={w.onlineGo} onPress={onPayOnline} loading={busy} />
             <Button label={w.cancel} variant="plain" onPress={() => { setMode(null); setError(null); }} />

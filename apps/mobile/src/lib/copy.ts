@@ -75,6 +75,7 @@ export const copy = {
       online: 'Top up online',
       onlineHow: 'Pay with GCash, Maya or card on a secure page. Your Wallet is topped up by itself.',
       onlineGo: 'Go to payment page',
+      onlineAmount: 'Amount (pesos)',
       byHand: 'I paid another way',
       onlineWaiting: 'Waiting for payment',
       onlineNote: 'Paid? It can take a minute to show. Come back to this tab.',
