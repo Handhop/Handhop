@@ -74,3 +74,42 @@ Migrations carry no secrets, so these two things are done by hand in staging and
 
 3. **First sign-in.** Open `/admin`, sign in, and the site walks you through the code app. Only the person who owns the phone should do this step.
 4. **Website settings.** The website needs only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. **Never add the service key.**
+
+## Online top-ups with PayMongo (done on Staging, 2027-01-01)
+
+1. **Database.** Migrations 0011 and 0012 are on Staging.
+2. **Server functions.** Deploy `signed-upload`, `create-topup` and `paymongo-webhook`. The webhook one needs `--no-verify-jwt`, because PayMongo is not a signed-in user: `npx supabase functions deploy paymongo-webhook --no-verify-jwt --remote=<ref> --yes`. It checks PayMongo's signature itself and refuses anything else.
+3. **Secrets (names only).** `PAYMONGO_SECRET_KEY`, `PAYMONGO_PUBLIC_KEY`, `PAYMONGO_WEBHOOK_SECRET`. Optional: `TOPUP_RETURN_URL`.
+4. **Webhook.** Registered once at PayMongo for the event `checkout_session.payment.paid`, pointing at `https://<ref>.supabase.co/functions/v1/paymongo-webhook`. PayMongo gives back a signing secret (starts `whsk_`). Set it as `PAYMONGO_WEBHOOK_SECRET` and never print it. Test mode and live mode have separate keys and separate webhooks.
+5. **Checked on Staging.** A test Specialist paid P100 on PayMongo's test GCash page and the Wallet filled by itself. A fake "paid" message with no or a wrong signature gets 400.
+
+**PayMongo deadline:** the Individual account must be upgraded by **29 January 2027**. Live money needs business registration first.
+
+
+## Wallet safety (migration 0013)
+
+- **Admin code step is checked in the database.** `is_admin()` needs a session that passed the 6-digit code (`aal2`). A leaked password alone can no longer add money or approve people.
+- **"Payments that need a look"** shows at the top of Admin, Wallets when PayMongo took money we could not add (wrong amount, unknown top-up). Check PayMongo, fix the wallet by hand if needed, then tap "Mark as handled".
+- **Catch-up job** (`reconcile-topups`). Every 5 minutes it asks PayMongo about online top-ups still waiting, adds the paid ones, and expires online ones nobody paid in 2 hours. If someone pays late, the money is still added.
+  1. Set the secret (any long random text, never print it): `npx supabase secrets set CRON_SECRET=<random> --remote=<ref> --yes`
+  2. Save the same text in the database vault under the name `cron_secret` (SQL editor: `select vault.create_secret('<random>', 'cron_secret');`).
+  3. Turn on the `pg_net` extension (Dashboard, Database, Extensions), then schedule it in the SQL editor:
+
+     ```sql
+     select cron.schedule('reconcile-topups', '*/5 * * * *', $$
+       select net.http_post(
+         url := 'https://<ref>.supabase.co/functions/v1/reconcile-topups',
+         headers := jsonb_build_object('x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret'))
+       );
+     $$);
+     ```
+- **Server functions deploy by themselves** with the database (`db-deploy.yml`). The Supabase CLI is pinned to 3.8.0 in both workflows.
+- **Before the first real launch:** turn on Production backups (Dashboard, Database, Backups).
+
+## Still to do (needs a decision or an account)
+
+| Item | Why it waits |
+|---|---|
+| Limit 3 SMS codes an hour per phone | Needs the SMS provider chosen first (a send-SMS hook sits in front of it) |
+| Captcha on sign-in | Needs a free hCaptcha or Turnstile account |
+| Crash reports from the phone app and website | Needs an error-reporting account (for example Sentry) |

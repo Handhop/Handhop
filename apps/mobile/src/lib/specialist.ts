@@ -45,10 +45,13 @@ export async function loadAreas(): Promise<string[]> {
 }
 
 /** Shrinks the photo, asks signed-upload for a link, sends it, and returns where it was stored. */
-export async function uploadIdPhoto(photo: { uri: string; width: number; height: number }): Promise<string> {
+export async function uploadIdPhoto(
+  photo: { uri: string; width: number; height: number },
+  bucket: 'ids' | 'topup-proofs' = 'ids',
+): Promise<string> {
   const small = await shrinkPhoto(photo.uri, photo.width, photo.height);
   const { data, error } = await supabase.functions.invoke('signed-upload', {
-    body: { bucket: 'ids', extension: 'jpg' },
+    body: { bucket, extension: 'jpg' },
   });
   if (error || !data?.path || !data?.token) {
     if (__DEV__) console.warn('signed-upload failed:', error, data);
@@ -57,7 +60,7 @@ export async function uploadIdPhoto(photo: { uri: string; width: number; height:
 
   // Read the file with Expo's file tool. fetch() on a phone file address does not return the real photo bytes.
   const bytes = await new File(small).arrayBuffer();
-  const sent = await supabase.storage.from('ids').uploadToSignedUrl(data.path, data.token, bytes, {
+  const sent = await supabase.storage.from(bucket).uploadToSignedUrl(data.path, data.token, bytes, {
     contentType: 'image/jpeg',
   });
   if (sent.error) {

@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, type ErrorBoundaryProps } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useState } from "react";
@@ -9,7 +9,21 @@ import {
   splashVisible,
 } from "@/components/AnimatedSplash";
 
+import { Button } from "@/components/Button";
+import { copy } from "@/lib/copy";
 import { SessionProvider, useSession } from "@/lib/session";
+import { colors, spacing } from "@/lib/theme";
+import { Text, View } from "react-native";
+
+// If a screen crashes, show a calm message and a way back, not a red error wall.
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return (
+    <View style={{ flex: 1, justifyContent: "center", padding: spacing.lg, gap: spacing.md, backgroundColor: colors.background }}>
+      <Text style={{ fontSize: 20, fontWeight: "600", color: colors.text }}>{copy.errors.generic}</Text>
+      <Button label="Try again" onPress={retry} />
+    </View>
+  );
+}
 
 SplashScreen.preventAutoHideAsync();
 

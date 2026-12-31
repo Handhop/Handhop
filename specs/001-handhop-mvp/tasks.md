@@ -130,19 +130,19 @@ Setup, Foundation, then **US2** (Specialist joins), **US10** (Admin), **US7** (W
 **Independent test**: Quickstart row 3.
 
 ### Tests first
-- [ ] T044 [P] [US7] pgTAP: wallet history cannot be updated or deleted, in `supabase/tests/030_wallet_append_only.test.sql`
-- [ ] T045 [P] [US7] pgTAP: balance can never go below zero, even with two requests at once, in `supabase/tests/031_wallet_no_negative.test.sql`
-- [ ] T046 [P] [US7] pgTAP: a repeated top-up payment reference adds money only once, in `supabase/tests/032_topup_idempotent.test.sql`
-- [ ] T047 [P] [US7] pgTAP: `admin_fix_wallet` needs a note, is Admin only, and is logged, in `supabase/tests/033_wallet_fix.test.sql`
-- [ ] T048 [P] [US7] Deno test: `paymongo-webhook` rejects a bad signature and handles a repeat, in `supabase/functions/paymongo-webhook/index.test.ts`
+- [x] T044 [P] [US7] pgTAP: wallet history cannot be updated or deleted, in `supabase/tests/030_wallet_append_only.test.sql`
+- [x] T045 [P] [US7] pgTAP: balance can never go below zero, even with two requests at once, in `supabase/tests/031_wallet_no_negative.test.sql`
+- [x] T046 [P] [US7] pgTAP: a repeated top-up payment reference adds money only once, in `supabase/tests/032_topup_idempotent.test.sql`
+- [x] T047 [P] [US7] pgTAP: `admin_fix_wallet` needs a note, is Admin only, and is logged, in `supabase/tests/033_wallet_fix.test.sql`
+- [x] T048 [P] [US7] Deno test: `paymongo-webhook` rejects a bad signature and handles a repeat, in `supabase/functions/paymongo-webhook/index.test.ts`
 
 ### Implementation
-- [ ] T049 [US7] Function `get_wallet` and the full `admin_fix_wallet` in `supabase/migrations/0010_wallet_functions.sql`
-- [ ] T137 [P] [US7] Deno test: `create-topup` refuses an amount outside the allowed range and a non-Specialist, and returns a payment link, in `supabase/functions/create-topup/index.test.ts`
-- [ ] T050 [US7] Edge Function `create-topup` (amount range, PayMongo payment page for GCash, Maya, card) in `supabase/functions/create-topup/index.ts`
-- [ ] T051 [US7] Edge Function `paymongo-webhook` (signature check, one transaction, unique payment reference) in `supabase/functions/paymongo-webhook/index.ts`
-- [ ] T052 [US7] Wallet screen (balance, history, Top up button, low balance alert, "Waiting for payment") in `apps/mobile/src/app/(specialist)/wallet.tsx` and `apps/mobile/src/features/wallet/`
-- [ ] T053 [P] [US7] Admin wallets page (look up a Specialist, history, Fix wallet with note) in `apps/web/src/app/admin/wallets/page.tsx`
+- [x] T049 [US7] Manual top-up first: `request_topup`, `cancel_topup`, `admin_list_topups`, `admin_confirm_topup`, `admin_reject_topup`, `admin_list_wallets`, full `admin_fix_wallet` in `supabase/migrations/0011_wallet_functions.sql` (the app reads the balance from the `wallet_balances` view, so no `get_wallet`). Tests are `032_topup_manual` and `033_wallet_fix`; the PayMongo online top-up is `0012_paymongo_topups.sql` with test `034_paymongo_topup` (built and tested on the laptop; the live round trip with a public webhook address is done on Staging)
+- [x] T137 [P] [US7] Deno test: `create-topup` refuses an amount outside the allowed range and a non-Specialist, and returns a payment link, in `supabase/functions/create-topup/index.test.ts`
+- [x] T050 [US7] Edge Function `create-topup` (amount range, PayMongo payment page for GCash, Maya, card) in `supabase/functions/create-topup/index.ts`
+- [x] T051 [US7] Edge Function `paymongo-webhook` (signature check, one transaction, unique payment reference) in `supabase/functions/paymongo-webhook/index.ts`
+- [x] T052 [US7] Wallet screen (balance, history, Top up button, low balance alert, "Waiting for payment") in `apps/mobile/src/app/(specialist)/wallet.tsx` and `apps/mobile/src/features/wallet/`
+- [x] T053 [P] [US7] Admin wallets page (look up a Specialist, history, Fix wallet with note) in `apps/web/src/app/admin/wallets/page.tsx`
 
 **Checkpoint**: A test top-up from PayMongo adds money once. The balance never goes negative.
 

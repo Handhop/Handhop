@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -6,7 +5,7 @@ import { Button } from '@/components/Button';
 import { copy } from '@/lib/copy';
 import { colors, spacing, type } from '@/lib/theme';
 
-export default function Welcome() {
+export function WelcomeIntro({ onStart }: { onStart: () => void }) {
   return (
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -20,7 +19,7 @@ export default function Welcome() {
             </View>
           ))}
         </View>
-        <Button label={copy.join.start} onPress={() => router.push('/join')} />
+        <Button label={copy.join.start} onPress={onStart} />
       </ScrollView>
     </SafeAreaView>
   );

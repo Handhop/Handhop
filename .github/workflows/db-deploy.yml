@@ -2,6 +2,8 @@ name: Deploy database
 
 # On every merge to main: push the database changes to staging first, then to production.
 # If staging fails, production is not touched.
+# Server functions go out right after their database changes, so the two never drift apart.
+# Before the first real launch: turn on Production backups (Supabase dashboard, Database, Backups).
 # Secrets come from GitHub (Settings > Secrets and variables > Actions). See docs/environments.md.
 
 on:
@@ -10,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'supabase/migrations/**'
+      - 'supabase/functions/**'
       - 'supabase/config.jsonc'
       - '.github/workflows/db-deploy.yml'
 
@@ -23,9 +26,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0
       - run: supabase link --project-ref "${{ secrets.STAGING_PROJECT_REF }}"
       - run: supabase db push --remote --yes
+      - name: Deploy the server functions
+        run: |
+          supabase functions deploy signed-upload --remote --yes
+          supabase functions deploy create-topup --remote --yes
+          supabase functions deploy paymongo-webhook --no-verify-jwt --remote --yes
+          supabase functions deploy reconcile-topups --no-verify-jwt --remote --yes
 
   production:
     needs: staging
@@ -38,6 +47,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0
       - run: supabase link --project-ref "${{ secrets.PRODUCTION_PROJECT_REF }}"
       - run: supabase db push --remote --yes
+      - name: Deploy the server functions
+        run: |
+          supabase functions deploy signed-upload --remote --yes
+          supabase functions deploy create-topup --remote --yes
+          supabase functions deploy paymongo-webhook --no-verify-jwt --remote --yes
+          supabase functions deploy reconcile-topups --no-verify-jwt --remote --yes

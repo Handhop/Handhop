@@ -12,7 +12,7 @@ function Result({ state }: { state: ActionResult }) {
 
 export function SettingForm(props: {
   settingKey: string;
-  kind: "pesos" | "number" | "on_off";
+  kind: "pesos" | "number" | "on_off" | "text";
   label: string;
   hint: string;
   unit?: string;
@@ -30,6 +30,11 @@ export function SettingForm(props: {
             <option value="on">On</option>
             <option value="off">Off</option>
           </select>
+        </label>
+      ) : props.kind === "text" ? (
+        <label style={{ flex: "1 1 24rem" }}>
+          {props.label}
+          <input name="value" defaultValue={props.current} required minLength={3} maxLength={300} />
         </label>
       ) : (
         <label>

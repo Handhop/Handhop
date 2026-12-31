@@ -37,7 +37,8 @@
           "cameraPermission": "Handhop uses the camera to take a photo of your ID and a selfie so we can check who you are.",
           "photosPermission": "Handhop uses your photos so you can add a picture of your ID."
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 
 const LINKS = [
   { href: "/admin/approvals", label: "Approvals" },
+  { href: "/admin/wallets", label: "Wallets" },
   { href: "/admin/people", label: "People" },
   { href: "/admin/bookings", label: "Bookings" },
   { href: "/admin/categories", label: "Categories and areas" },

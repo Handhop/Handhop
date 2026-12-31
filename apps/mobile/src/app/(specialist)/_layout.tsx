@@ -2,11 +2,8 @@ import { Stack } from 'expo-router';
 
 import { useSession } from '@/lib/session';
 
-// Open on the welcome page first, not on whichever screen comes first alphabetically.
-export const unstable_settings = { anchor: 'welcome' };
-
 // A Specialist sees a different part of the app depending on where they are:
-//   not signed up yet -> welcome, then join   (a rejected Specialist goes straight to join)
+//   not signed up yet -> join (it opens with the welcome text; a rejected Specialist goes straight to the form)
 //   waiting for an Admin -> waiting
 //   approved -> the tabs (Jobs, Wallet, Profile, Account)
 export default function SpecialistLayout() {
@@ -14,9 +11,6 @@ export default function SpecialistLayout() {
   const status = specialist?.status;
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={status === 'none'}>
-        <Stack.Screen name="welcome" />
-      </Stack.Protected>
       <Stack.Protected guard={status === 'none' || status === 'rejected'}>
         <Stack.Screen name="join" />
       </Stack.Protected>

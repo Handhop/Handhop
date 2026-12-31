@@ -13,6 +13,7 @@ export default async function Settings() {
 
   function show(kind: string, v: unknown): string {
     if (kind === "on_off") return v === false ? "off" : "on";
+    if (kind === "text") return typeof v === "string" ? v : "";
     if (typeof v !== "number") return "";
     return kind === "pesos" ? String(v / 100) : String(v);
   }

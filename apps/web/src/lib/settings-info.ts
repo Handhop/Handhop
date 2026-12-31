@@ -1,6 +1,6 @@
 // Plain-English names for the settings. Order and groups are the order they show on the page.
 
-export type SettingKind = "pesos" | "number" | "on_off";
+export type SettingKind = "pesos" | "number" | "on_off" | "text";
 export type SettingInfo = { key: string; label: string; hint: string; unit?: string; kind: SettingKind };
 
 export const SETTING_GROUPS: { title: string; items: SettingInfo[] }[] = [
@@ -13,6 +13,14 @@ export const SETTING_GROUPS: { title: string; items: SettingInfo[] }[] = [
         hint: "Taken from the Specialist's Wallet when they accept a job.",
         unit: "pesos",
         kind: "pesos",
+      },
+      { key: "topup_min_centavos", label: "Smallest top-up", hint: "", unit: "pesos", kind: "pesos" },
+      { key: "topup_max_centavos", label: "Largest top-up", hint: "", unit: "pesos", kind: "pesos" },
+      {
+        key: "topup_pay_to",
+        label: "Where Specialists send top-up payments",
+        hint: "Shown in the app, for example: GCash 0917 000 0000, Handhop.",
+        kind: "text",
       },
     ],
   },

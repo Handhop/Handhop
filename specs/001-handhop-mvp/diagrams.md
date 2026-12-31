@@ -4,6 +4,8 @@ Source of truth: `spec.md` and `BRIEF.md`. These are Mermaid diagrams. GitHub sh
 
 Items marked "to confirm" are still open in the spec.
 
+In the diagrams added on 2027-01-01 (sections 12 to 16), **grey dashed boxes are planned, not built yet**. Solid boxes are built and tested. Small dots are junctions, where several lines meet or loop back.
+
 ## 1. How a booking moves
 
 Every booking is in exactly one status. Paused comes in Phase 2.
@@ -30,6 +32,7 @@ stateDiagram-v2
 ## 2. Client books a job
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TD
   A["Open the app"] --> B["Pick a category and distance"]
   B --> C["See Specialists: starts at price, rating, status"]
@@ -53,38 +56,49 @@ flowchart TD
 
 ## 3. Specialist joins and starts working
 
+Sign-up details (name, email, phone) come first. See section 13. The steps below start after the Specialist is signed in.
+
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TD
-  A["Sign up with ID and selfie"] --> B{"ID already used?"}
+  A["Join form: ID number, ID photo, selfie, area"] --> B{"ID already used or banned?"}
   B -- "Yes" --> X["Sign-up blocked"]
   B -- "No" --> C["Waiting for approval"]
   C --> D{"Admin checks ID and selfie"}
   D -- "Rejected" --> Y["Told why. Can try again"]
+  Y --> J1(( ))
+  J1 --> A
   D -- "Approved" --> E["Verified mark shown"]
-  E --> F["Top up the wallet"]
+  E --> F["Top up the wallet (see section 15)"]
   F --> G["Set profile, area, starts at prices"]
   G --> H["Set status: Available, Busy or Offline"]
   H --> I["Receive requests"]
+  classDef junction fill:#5b6370,stroke:#5b6370,color:#5b6370
+  class J1 junction
 ```
 
 ## 4. Wallet and the flat fee
 
-The balance never goes below zero. The fee amount is still open (to confirm).
+The balance never goes below zero. The fee amount is still open (to confirm). Top-ups work by hand at first and by PayMongo later (section 15).
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TD
-  T["Specialist tops up with GCash, Maya or card"] --> W[("Wallet balance")]
+  T["Specialist tops up (section 15)"] --> JW(( ))
+  JW --> W[("Wallet balance")]
   R["A Client picks the Specialist"] --> Q{"Wallet has at least one fee?"}
   W --> Q
   Q -- "No" --> N["Told they were picked. Job details hidden. Top up to see them"]
   N --> T
   Q -- "Yes" --> A["Specialist accepts"]
   A --> F["Flat fee taken from the wallet"]
-  F --> W
+  F --> JW
   F --> C{"Client cancels?"}
   C -- "Yes" --> RF["Fee returned to the wallet"]
-  RF --> W
+  RF --> JW
   C -- "No" --> J["Job goes ahead"]
+  classDef junction fill:#5b6370,stroke:#5b6370,color:#5b6370
+  class JW junction
 ```
 
 ## 5. Strikes, blocks and bans
@@ -92,6 +106,7 @@ flowchart TD
 Client blocks: the first is 24 hours, repeats are 10 days, and a 3rd goes to Admin review.
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart LR
   subgraph Client
     C1["Late cancel or no-show"] --> C2["1 strike"]
@@ -111,6 +126,7 @@ flowchart LR
 ## 6. A problem after the job
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TD
   A["Job Completed"] --> B["Client reports within 24 hours with up to 3 photos"]
   A --> C["Client asks for a free fix within 7 days"]
@@ -129,6 +145,7 @@ flowchart TD
 ## 7. What the system is made of
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TB
   subgraph Phone["Phone app: Expo and React Native"]
     P1["Client screens"]
@@ -167,6 +184,7 @@ flowchart TB
 ## 8. When someone does not show up
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TD
   A["Booked time arrives"] --> B{"Who is missing?"}
   B -- "Specialist" --> C["Client pays nothing"]
@@ -204,12 +222,14 @@ erDiagram
 
 ## 10. Build order
 
-Each step ends with something you can try. The build starts only after the Stage 1 manual test passes.
+Each step ends with something you can try. Green boxes are built and tested on the laptop (updated 2027-01-01).
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart LR
   A["Setup"] --> B["Foundation: tables, security, settings, login"]
   B --> C["Specialist joins and Admin approves"]
+  C --> AD["Admin website"]
   C --> D["Wallet and top-up"]
   D --> E["Search nearby"]
   E --> F["Book, accept, quote, finish"]
@@ -219,11 +239,15 @@ flowchart LR
   G --> J["Polish and launch checks"]
   H --> J
   I --> J
+  AD --> J
+  classDef done fill:#d8f0e6,stroke:#1f6f5b,color:#14171a
+  class A,B,C,AD done
 ```
 
 ## 11. Where the files live
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
 flowchart TB
   R["Handhop repo"] --> M["apps/mobile: phone app (iOS and Android)"]
   R --> W["apps/web: landing page and Admin dashboard"]
@@ -231,3 +255,133 @@ flowchart TB
   R --> SP["specs/001-handhop-mvp: brief, spec, plan, tasks, diagrams"]
   R --> D["docs: working notes"]
 ```
+
+## 12. The whole journey, in one picture
+
+Who does what, and where the three kinds of people meet. Grey dashed boxes are planned.
+
+```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart LR
+  subgraph CL["Client (phone app)"]
+    C1["Sign up"] --> C2["Search nearby"] --> C3["Pick a Specialist, send request"]
+    C3 --> C4["Approve the quote"] --> C5["Confirm the job is done"] --> C6["Review, or report a problem"]
+  end
+  subgraph SP["Specialist (phone app)"]
+    S1["Sign up and join with ID"] --> S2["Wait for approval"] --> S3["Top up the wallet"]
+    S3 --> S4["Accept a request, flat fee taken"] --> S5["Send quote, do the job, tap Completed"]
+  end
+  subgraph AD["Admin (website)"]
+    A1["Approve or reject Specialists"]
+    A2["Confirm top-ups"]:::planned
+    A3["Handle reports, ban"]
+    A4["Settings, categories, areas"]
+  end
+  S1 --> A1 --> S2
+  S3 -.-> A2 -.-> S3
+  C3 --> S4
+  S5 --> C5
+  C6 --> A3
+  A4 -.-> S4
+  classDef planned fill:#f4f5f7,stroke:#8a909a,stroke-dasharray:4 3,color:#5b6370
+```
+
+## 13. Sign up and log in
+
+Today the app uses a text code to the phone. Email and password sign-up is planned (grey).
+
+```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart TD
+  A["Open the app: green splash"] --> B{"Signed in already?"}
+  B -- "Yes" --> JH(( ))
+  B -- "No" --> L["Log in screen"]
+  L --> L1["Phone number, then text code"] --> JH
+  L --> L2["Email and password"]:::planned --> JH
+  JH --> H["Home for their role"]
+  L -- "New to Handhop" --> U["Sign up screen"]
+  U --> U1["Choose: Book a Specialist or Work as a Specialist"]
+  U1 --> U2["First name, last name, email, phone"]
+  U2 --> U3["Choose a password"]:::planned
+  U3 --> E{"Phone or email banned?"}
+  E -- "Yes" --> X["We cannot sign you up"]
+  E -- "No" --> JC(( ))
+  JC --> C["Text code to the phone"]
+  C --> K{"Code right?"}
+  K -- "No" --> JC
+  K -- "Yes" --> JH
+  H --> R{"Role"}
+  R -- "Client" --> CH["Find a Specialist"]
+  R -- "Specialist" --> SH["Welcome page, then the join form (section 3)"]
+  H --> ED["Account: edit name and email once every 30 days"]
+  classDef planned fill:#f4f5f7,stroke:#8a909a,stroke-dasharray:4 3,color:#5b6370
+  classDef junction fill:#5b6370,stroke:#5b6370,color:#5b6370
+  class JC,JH junction
+```
+
+## 14. Admin website: sign in and daily work
+
+```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart TD
+  A["Open /admin"] --> B["Email and password"]
+  B --> C{"Code app set up?"}
+  C -- "No" --> D["Scan the QR picture with the code app"] --> E
+  C -- "Yes" --> E["Type the 6-digit code"]
+  E --> F{"Active Admin?"}
+  F -- "No" --> X["Sent back to sign-in"]
+  F -- "Yes" --> G["Admin pages"]
+  G --> G1["Approvals: see ID and selfie, Approve or Reject with a reason"]
+  G --> G2["People: search by name, email or phone, Ban"]
+  G --> G3["Bookings: read only, filter by status"]
+  G --> G4["Categories and areas: add, hide, open, close"]
+  G --> G5["Settings: fee, timers, blocks, edit cooldown"]
+  G --> G6["Progress: what is built and tested"]
+  G1 --> JL(( ))
+  G2 --> JL
+  G4 --> JL
+  G5 --> JL
+  JL --> LOG[("Every change goes in the log")]
+  classDef junction fill:#5b6370,stroke:#5b6370,color:#5b6370
+  class JL junction
+```
+
+## 15. Wallet top-up: by hand first, PayMongo later
+
+A top-up is a request that ends as Confirmed. Who confirms changes, not the steps. Grey dashed is planned.
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> Requested: Specialist taps Top up
+  Requested --> Paid: Specialist pays by GCash, Maya or bank and sends the reference number
+  Requested --> Cancelled: Specialist cancels or it expires
+  Paid --> Confirmed: Admin checks the payment
+  Paid --> Rejected: Admin cannot find the payment
+  Requested --> Confirmed: PayMongo says paid (later)
+  Confirmed --> [*]: Wallet is credited once
+  Rejected --> [*]
+  Cancelled --> [*]
+```
+
+## 16. From test mode to real money
+
+The order is: test first, register before the first real peso. PayMongo's Individual account closes on January 29, 2027 unless the business type is upgraded.
+
+```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart TD
+  A["Now: build and test in test mode. No real money"] --> B{"Business registered?"}
+  B -- "No" --> M["Pilot with manual top-up only, small and short"]
+  B -- "Yes" --> JP(( ))
+  M --> Q{"Demand looks real?"}
+  Q -- "No" --> Z["Stop. Nothing to close"]
+  Q -- "Yes" --> R
+  R["Register: DTI name, barangay clearance, Mayor's permit, BIR"] --> JP
+  JP --> P["Upgrade PayMongo business type"]
+  P --> K["Get live keys, add them as secrets"]
+  K --> L["Turn on PayMongo top-ups. Keep manual as backup"]
+  classDef junction fill:#5b6370,stroke:#5b6370,color:#5b6370
+  class JP junction
+```
+

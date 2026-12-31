@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { Field } from '@/components/Field';
 import { PhotoPicker, type Photo } from '@/components/PhotoPicker';
+import { WelcomeIntro } from '@/features/join/WelcomeIntro';
 import { copy } from '@/lib/copy';
 import { useSession } from '@/lib/session';
 import { loadAreas, plainError, registerSpecialist, uploadIdPhoto } from '@/lib/specialist';
@@ -20,6 +21,8 @@ export default function Join() {
   const [area, setArea] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // A brand-new Specialist reads the welcome first; someone sent back to fix their ID goes straight to the form.
+  const [started, setStarted] = useState(specialist?.status !== 'none');
 
   useEffect(() => {
     loadAreas().then((names) => {
@@ -45,6 +48,8 @@ export default function Join() {
       setBusy(false);
     }
   }
+
+  if (!started) return <WelcomeIntro onStart={() => setStarted(true)} />;
 
   return (
     <SafeAreaView style={styles.screen}>

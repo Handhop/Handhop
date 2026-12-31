@@ -1,4 +1,4 @@
-// signed-upload: the one door for every photo upload (ids, booking-photos, report-photos).
+// signed-upload: the one door for every photo upload (ids, topup-proofs, booking-photos, report-photos).
 // It checks who the caller is, asks the rules in rules.ts, and hands back a short-lived upload link.
 // Moving photos to another store later (for example Cloudflare R2) means changing only this file.
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -50,6 +50,12 @@ Deno.serve(async (req) => {
     existingReportPhotos = files?.length ?? 0;
   }
 
+  let filesInOwnFolder = 0;
+  if (input.bucket === 'ids' || input.bucket === 'topup-proofs') {
+    const { data: mine } = await admin.storage.from(input.bucket).list(user.id, { limit: 100 });
+    filesInOwnFolder = mine?.length ?? 0;
+  }
+
   const ext = input.extension === 'png' ? 'png' : 'jpg';
   const decision = decideUpload({
     bucket: input.bucket ?? '',
@@ -58,6 +64,7 @@ Deno.serve(async (req) => {
     bookingId,
     booking,
     existingReportPhotos,
+    filesInOwnFolder,
     fileName: `${crypto.randomUUID()}.${ext}`,
   });
 

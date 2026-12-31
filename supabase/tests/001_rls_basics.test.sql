@@ -9,7 +9,7 @@ select plan(11);
 -- Helper: act as one signed-in user.
 create or replace function pg_temp.act_as(uid uuid) returns void language sql as $$
   select set_config('request.jwt.claims',
-    json_build_object('sub', uid::text, 'role', 'authenticated')::text, true);
+    json_build_object('sub', uid::text, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   select set_config('role', 'authenticated', true);
 $$;
 

@@ -25,6 +25,14 @@ test('a Specialist uploads an ID into their own folder', () => {
   assert.deepEqual(decideUpload(facts({})), { ok: true, bucket: 'ids', path: `${SPECIALIST}/file.jpg` });
 });
 
+test('a Specialist uploads a payment screenshot into their own folder', () => {
+  assert.deepEqual(decideUpload(facts({ bucket: 'topup-proofs' })), { ok: true, bucket: 'topup-proofs', path: `${SPECIALIST}/file.jpg` });
+});
+
+test('a Client cannot upload a payment screenshot', () => {
+  assert.equal(decideUpload(facts({ bucket: 'topup-proofs', userId: CLIENT, role: 'client' })).ok, false);
+});
+
 test('a Client cannot upload an ID', () => {
   const r = decideUpload(facts({ userId: CLIENT, role: 'client' }));
   assert.equal(r.ok, false);
@@ -70,4 +78,13 @@ test('the fourth report photo from one person is refused, the third is fine', ()
   const fourth = decideUpload(facts({ bucket: 'report-photos', bookingId: BOOKING, booking: job, existingReportPhotos: 3 }));
   assert.equal(third.ok, true);
   assert.deepEqual(fourth, { ok: false, code: 'too_many_photos', message: 'You can add up to 3 photos.' });
+});
+
+test('a Specialist with too many files in their folder is stopped', () => {
+  const out = decideUpload({
+    bucket: 'topup-proofs', userId: 'u1', role: 'specialist', bookingId: null, booking: null,
+    existingReportPhotos: 0, filesInOwnFolder: 30, fileName: 'a.jpg',
+  });
+  assert.equal(out.ok, false);
+  if (!out.ok) assert.equal(out.code, 'too_many_files');
 });

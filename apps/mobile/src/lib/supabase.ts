@@ -1,9 +1,10 @@
 // The one Supabase client for the app. It uses PUBLIC keys only (constitution III).
 // Real keys live in apps/mobile/.env (ignored by git). See .env.example.
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
+
+import { secureStorage } from '@/lib/secure-storage';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
@@ -17,7 +18,7 @@ export const supabase = createClient(
   isSupabaseConfigured ? anonKey : 'missing-key',
   {
     auth: {
-      storage: AsyncStorage,
+      storage: secureStorage,
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,
