@@ -155,18 +155,18 @@ Setup, Foundation, then **US2** (Specialist joins), **US10** (Admin), **US7** (W
 **Independent test**: Quickstart row 4.
 
 ### Tests first
-- [ ] T054 [P] [US3] pgTAP: `search_specialists` returns only approved, not blocked Specialists inside the radius, nearest first, for 1, 3, 5 and 10 km, in `supabase/tests/040_search.test.sql`
-- [ ] T055 [P] [US3] pgTAP: `save_address` refuses a pin outside open launch areas, in `supabase/tests/041_address_area.test.sql`
+- [x] T054 [P] [US3] pgTAP: `search_specialists` returns only approved, not blocked Specialists inside the radius, nearest first, for 1, 3, 5 and 10 km, in `supabase/tests/040_search.test.sql`
+- [x] T055 [P] [US3] pgTAP: `save_address` refuses a pin outside open launch areas, in `supabase/tests/041_address_area.test.sql`
 
 ### Implementation
-- [ ] T056 [US3] Functions `search_specialists`, `list_categories`, `save_address` in `supabase/migrations/0011_search_functions.sql`
-- [ ] T057 [US3] Install check first: run `npx @expo/agent-cli status`, install the map library, and set up the development build for MapLibre (document in `quickstart.md`). If it does not support this SDK, choose `react-native-maps` instead
-- [ ] T058 [US3] Map pin picker component (drag a pin, MapLibre with MapTiler tiles) in `apps/mobile/src/components/PinPicker.tsx`; keep the map library inside this one component so it can be swapped
-- [ ] T059 [US3] Client home: category list, distance chips (1, 3, 5, 10 km), rating filter, results list with price, rating, status, distance, Verified in `apps/mobile/src/app/(client)/index.tsx` and `apps/mobile/src/features/search/`
-- [ ] T060 [P] [US3] Saved addresses screen in `apps/mobile/src/app/(client)/addresses.tsx`
-- [ ] T061 [P] [US3] Empty state with a "Widen distance" button in `apps/mobile/src/features/search/EmptyResults.tsx`
-- [ ] T062 [P] [US3] Cache last search results on the phone and show them first in `apps/mobile/src/features/search/cache.ts` with tests in `apps/mobile/tests/search-cache.test.ts`
-- [ ] T063 [P] [US3] Client onboarding screens with the convenience and trust copy (FR-040) in `apps/mobile/src/app/(client)/welcome.tsx`
+- [x] T056 [US3] Functions `search_specialists`, `list_categories`, `save_address` in `supabase/migrations/0011_search_functions.sql`
+- [x] T057 [US3] Install check first: run `npx @expo/agent-cli status`, install the map library, and set up the development build for MapLibre (document in `quickstart.md`). If it does not support this SDK, choose `react-native-maps` instead
+- [x] T058 [US3] Map pin picker component (drag a pin, MapLibre with MapTiler tiles) in `apps/mobile/src/components/PinPicker.tsx`; keep the map library inside this one component so it can be swapped
+- [x] T059 [US3] Client home: category list, distance chips (1, 3, 5, 10 km), rating filter, results list with price, rating, status, distance, Verified in `apps/mobile/src/app/(client)/index.tsx` and `apps/mobile/src/features/search/`
+- [x] T060 [P] [US3] Saved addresses screen in `apps/mobile/src/app/(client)/addresses.tsx`
+- [x] T061 [P] [US3] Empty state with a "Widen distance" button in `apps/mobile/src/features/search/EmptyResults.tsx`
+- [x] T062 [P] [US3] Cache last search results on the phone and show them first in `apps/mobile/src/features/search/cache.ts` with tests in `apps/mobile/tests/search-cache.test.ts`
+- [x] T063 [P] [US3] Client onboarding screens with the convenience and trust copy (FR-040) in `apps/mobile/src/app/(client)/welcome.tsx`
 
 **Checkpoint**: A Client sees only nearby approved Specialists, nearest first.
 

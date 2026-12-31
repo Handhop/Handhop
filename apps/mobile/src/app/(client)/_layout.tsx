@@ -13,6 +13,7 @@ export default function ClientLayout() {
         tabBarLabelStyle: { fontSize: 14, marginBottom: 14 },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Find' }} />
+      <Tabs.Screen name="addresses" options={{ href: null }} />
       <Tabs.Screen name="bookings" options={{ title: 'Bookings' }} />
       <Tabs.Screen name="account" options={{ title: copy.account.title }} />
     </Tabs>

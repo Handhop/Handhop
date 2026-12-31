@@ -58,3 +58,39 @@ update auth.users
 -- Local ID-scrambling secret. Fake and for this laptop only. Staging and production each get their own random one.
 select vault.create_secret('local-dev-secret-not-real', 'id_hash_key')
 where not exists (select 1 from vault.secrets where name = 'id_hash_key');
+
+-- Local demo Specialists so the Client search has something to show. Fake names, fake phones, this laptop only.
+-- (Staging and production never run this file.)
+do $$
+declare
+  rec record;
+  uid uuid;
+  cat_id uuid;
+begin
+  for rec in select * from (values
+    (20, 'Mario Dela Cruz',  'Plumber for 12 years. Leaks, clogged drains and new taps.', 7.0770, 125.6140, 'available', 4.8, 31, 'Plumbing',                    35000),
+    (21, 'Liza Fernandez',   'Aircon cleaning and repair for homes and small shops.',     7.0905, 125.6100, 'available', 4.6, 18, 'Aircon cleaning and repair',  80000),
+    (22, 'Jun Reyes',        'Licensed helper for wiring, lights and breakers.',         7.0600, 125.6000, 'busy',      4.2,  9, 'Electrical',                  45000),
+    (23, 'Ana Villanueva',   'House cleaning, move-in and move-out.',                    7.1100, 125.6300, 'available', 5.0,  6, 'House cleaning',              60000),
+    (24, 'Carlo Mendoza',    'Plumbing and pipe repair, same-day when possible.',        7.1200, 125.6500, 'offline',   3.9, 22, 'Plumbing',                    30000),
+    (25, 'Rhea Santos',      'Cleaning and light errands around Lanang.',                7.0950, 125.6400, 'available', 4.4, 12, 'House cleaning',              55000)
+  ) as t(n, name, bio, lat, lng, status, rating, cnt, category, price)
+  loop
+    uid := ('d0000000-0000-4000-8000-0000000000' || rec.n)::uuid;
+    insert into auth.users (id, instance_id, aud, role, phone, phone_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+      created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change,
+      email_change_token_current, phone_change, phone_change_token, reauthentication_token)
+    values (uid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '6391720000' || rec.n, now(),
+      '{"provider":"phone","providers":["phone"]}', '{"role":"specialist"}', now(), now(), '', '', '', '', '', '', '', '')
+    on conflict (id) do nothing;
+    update public.profiles set full_name = rec.name where id = uid;
+    insert into public.specialists (profile_id, approval_state, approved_at, availability, bio, service_area_label,
+                                    location, rating_avg, rating_count)
+    values (uid, 'approved', now(), rec.status::public.availability, rec.bio, 'Davao City',
+            extensions.st_setsrid(extensions.st_makepoint(rec.lng, rec.lat), 4326)::extensions.geography, rec.rating, rec.cnt)
+    on conflict (profile_id) do nothing;
+    select id into cat_id from public.categories where name = rec.category;
+    insert into public.specialist_categories (specialist_id, category_id, starts_at_centavos)
+    values (uid, cat_id, rec.price) on conflict do nothing;
+  end loop;
+end $$;

@@ -3,13 +3,13 @@
   "totals": {
     "planningDone": 11,
     "planningTotal": 11,
-    "builtDone": 44,
+    "builtDone": 52,
     "builtTotal": 105,
-    "testedDone": 15,
+    "testedDone": 17,
     "testedTotal": 47,
     "modulesVerified": 3,
     "modulesTotal": 13,
-    "tasksDone": 59,
+    "tasksDone": 69,
     "tasksTotal": 152
   },
   "planning": [
@@ -277,18 +277,18 @@
         "web": false
       },
       "built": {
-        "done": 0,
+        "done": 8,
         "total": 8,
-        "pct": 0
+        "pct": 100
       },
       "tested": {
-        "done": 0,
+        "done": 2,
         "total": 2,
-        "pct": 0
+        "pct": 100
       },
       "verified": false,
       "verificationFile": "05-client-search-verification.md",
-      "status": "Not started"
+      "status": "Built and tested"
     },
     {
       "id": "06",

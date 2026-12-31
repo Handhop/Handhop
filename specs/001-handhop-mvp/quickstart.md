@@ -7,7 +7,7 @@ A run-and-check guide. It does not hold code. Details live in [data-model.md](./
 - Node.js and npm
 - Docker Desktop (runs Supabase on your computer)
 - The Supabase CLI (`npx supabase` works)
-- An Android phone or emulator, or an iPhone. MapLibre needs a development build, not Expo Go
+- An Android phone or emulator, or an iPhone. The pin map uses react-native-maps, which works in Expo Go. We chose it over MapLibre (needs a development build and a MapTiler key). Switch later if we want cheaper tiles. The map is kept inside `PinPicker.tsx`. On Android it needs a Google Maps key before the tiles show (the emulator shows a blank grey map without one)
 - Free accounts later: MapTiler (map tiles), PayMongo (test keys), an SMS provider
 
 ## Keys and files

@@ -2,7 +2,7 @@
 
 *Made by `node scripts/progress.mjs`. Do not edit by hand. Words come from `modules.json` and the task lines from `tasks.md`.*
 
-**Status:** Not started | **Built:** 0/8 | **Tested:** 0/2 | **Where:** Database, Phone app
+**Status:** Built and tested | **Built:** 8/8 | **Tested:** 2/2 | **Where:** Database, Phone app
 
 ## What this module is
 
@@ -19,31 +19,31 @@ Distance search, categories, price, rating, status, saved addresses, map pin.
 - Functions: [contracts/](../../specs/001-handhop-mvp/contracts/)
 - How to check by hand: [quickstart.md](../../specs/001-handhop-mvp/quickstart.md)
 
-## Build tasks (0/8)
+## Build tasks (8/8)
 
 **Database**
 
-- [ ] T056 Functions `search_specialists`, `list_categories`, `save_address` in `supabase/migrations/0011_search_functions.sql`
+- [x] T056 Functions `search_specialists`, `list_categories`, `save_address` in `supabase/migrations/0011_search_functions.sql`
 
 **Phone app**
 
-- [ ] T058 Map pin picker component (drag a pin, MapLibre with MapTiler tiles) in `apps/mobile/src/components/PinPicker.tsx`; keep the map library inside this one component so it can be swapped
-- [ ] T059 Client home: category list, distance chips (1, 3, 5, 10 km), rating filter, results list with price, rating, status, distance, Verified in `apps/mobile/src/app/(client)/index.tsx` and `apps/mobile/src/features/search/`
-- [ ] T060 Saved addresses screen in `apps/mobile/src/app/(client)/addresses.tsx`
-- [ ] T061 Empty state with a "Widen distance" button in `apps/mobile/src/features/search/EmptyResults.tsx`
-- [ ] T062 Cache last search results on the phone and show them first in `apps/mobile/src/features/search/cache.ts` with tests in `apps/mobile/tests/search-cache.test.ts`
-- [ ] T063 Client onboarding screens with the convenience and trust copy (FR-040) in `apps/mobile/src/app/(client)/welcome.tsx`
+- [x] T058 Map pin picker component (drag a pin, MapLibre with MapTiler tiles) in `apps/mobile/src/components/PinPicker.tsx`; keep the map library inside this one component so it can be swapped
+- [x] T059 Client home: category list, distance chips (1, 3, 5, 10 km), rating filter, results list with price, rating, status, distance, Verified in `apps/mobile/src/app/(client)/index.tsx` and `apps/mobile/src/features/search/`
+- [x] T060 Saved addresses screen in `apps/mobile/src/app/(client)/addresses.tsx`
+- [x] T061 Empty state with a "Widen distance" button in `apps/mobile/src/features/search/EmptyResults.tsx`
+- [x] T062 Cache last search results on the phone and show them first in `apps/mobile/src/features/search/cache.ts` with tests in `apps/mobile/tests/search-cache.test.ts`
+- [x] T063 Client onboarding screens with the convenience and trust copy (FR-040) in `apps/mobile/src/app/(client)/welcome.tsx`
 
 **Other**
 
-- [ ] T057 Install check first: run `npx @expo/agent-cli status`, install the map library, and set up the development build for MapLibre (document in `quickstart.md`). If it does not support this SDK, choose `react-native-maps` ...
+- [x] T057 Install check first: run `npx @expo/agent-cli status`, install the map library, and set up the development build for MapLibre (document in `quickstart.md`). If it does not support this SDK, choose `react-native-maps` ...
 
-## Test tasks (0/2)
+## Test tasks (2/2)
 
 **Database**
 
-- [ ] T054 pgTAP: `search_specialists` returns only approved, not blocked Specialists inside the radius, nearest first, for 1, 3, 5 and 10 km, in `supabase/tests/040_search.test.sql`
-- [ ] T055 pgTAP: `save_address` refuses a pin outside open launch areas, in `supabase/tests/041_address_area.test.sql`
+- [x] T054 pgTAP: `search_specialists` returns only approved, not blocked Specialists inside the radius, nearest first, for 1, 3, 5 and 10 km, in `supabase/tests/040_search.test.sql`
+- [x] T055 pgTAP: `save_address` refuses a pin outside open launch areas, in `supabase/tests/041_address_area.test.sql`
 
 ## Verification
 
